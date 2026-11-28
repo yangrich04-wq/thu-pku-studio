@@ -721,9 +721,14 @@
               <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 space-y-2.5">
                 <div class="text-xs font-bold text-indigo-800">方式二：桌面版直连 Gemini API 自动渲染 A4 PDF 讲义（进阶）</div>
                 <p class="text-xs text-slate-600 leading-relaxed">在桌面浏览器打开本文件时，填入你自己的 Google AI Studio API Key（仅存于本机浏览器），选择模型即可一键生成排版好的 A4 讲义并自动导出 PDF。</p>
-                <div class="flex gap-2">
-                  <input id="gemini-api-key-input" type="password" placeholder="粘贴你的 Gemini API Key (AIza...)" class="flex-1 px-3 py-1.5 rounded-lg border border-indigo-200 bg-white text-xs focus:outline-none focus:border-indigo-500" />
-                  <button id="btn-save-api-key" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shrink-0">保存 Key</button>
+                <div class="flex gap-1.5">
+                  <input id="gemini-api-key-input" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴你的 Gemini API Key (AIza...)" class="flex-1 min-w-0 px-3 py-1.5 rounded-lg border border-indigo-200 bg-white text-xs focus:outline-none focus:border-indigo-500" />
+                  <button id="btn-toggle-key-vis" type="button" class="px-2.5 py-1.5 rounded-lg border border-indigo-200 bg-white hover:bg-indigo-50 text-slate-600 text-xs font-semibold shrink-0">显示</button>
+                  <button id="btn-save-api-key" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shrink-0">保存 Key</button>
+                </div>
+                <div class="flex gap-1.5 items-center">
+                  <input id="gemini-base-url-input" type="text" placeholder="API 地址（默认官方：https://generativelanguage.googleapis.com，可填中转站）" class="flex-1 min-w-0 px-3 py-1.5 rounded-lg border border-indigo-200 bg-white text-[11px] focus:outline-none focus:border-indigo-500" />
+                  <button id="btn-test-gemini-conn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0">检测连通性</button>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <select id="gemini-model-select" class="px-3 py-1.5 rounded-lg border border-indigo-200 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:border-indigo-500">
@@ -2153,55 +2158,150 @@
       return (sel?.value || 'gemini-4-neon').trim();
     }
 
-    async function callGeminiDirectHandout() {
+    function getCleanApiKey() {
       const keyInput = document.getElementById('gemini-api-key-input');
+      let raw = (keyInput?.value || '');
+      if (!raw) {
+        try { raw = localStorage.getItem('THU_PKU_GEMINI_API_KEY') || ''; } catch (e) {}
+      }
+      return raw.replace(/[\s"'`]/g, '');
+    }
+
+    function getCleanBaseUrl() {
+      const baseInp = document.getElementById('gemini-base-url-input');
+      let raw = (baseInp?.value || '').trim();
+      if (!raw) {
+        try { raw = localStorage.getItem('THU_PKU_GEMINI_BASE_URL') || ''; } catch (e) {}
+      }
+      return (raw || 'https://generativelanguage.googleapis.com').replace(/\/+$/, '');
+    }
+
+    async function testGeminiConnection() {
+      const statusEl = document.getElementById('gemini-api-status');
+      const apiKey = getCleanApiKey();
+      const baseUrl = getCleanBaseUrl();
+      if (!apiKey) {
+        statusEl.textContent = '请先粘贴 API Key 再检测。';
+        return;
+      }
+      statusEl.textContent = '正在检测网络与 API Key 连通性...';
+      try {
+        const resp = await fetch(`${baseUrl}/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+        const text = await resp.text();
+        if (!resp.ok) {
+          let detail = text.slice(0, 140);
+          try { detail = JSON.parse(text)?.error?.message || detail; } catch (e) {}
+          statusEl.textContent = `密钥或权限被拒 (HTTP ${resp.status})：${detail}`;
+          showToast('网络已通，但 API Key 校验未通过');
+          return;
+        }
+        const data = JSON.parse(text);
+        const count = Array.isArray(data?.models) ? data.models.length : 0;
+        statusEl.textContent = `✅ 连通成功！当前网络与 Key 正常，共检测到 ${count} 个可用模型。`;
+        showToast('网络与 API Key 检测通过！');
+      } catch (err) {
+        statusEl.textContent = `❌ 网络层被拦截 (${err.message})：当前 VPN 未代理 Safari 流量或节点在受限地区（如香港），请切为全局代理 + 美/日/新节点，或填写中转站地址。`;
+        showToast('网络层无法连通 Google API，请切换 VPN 全局模式/节点');
+      }
+    }
+
+    async function callGeminiDirectHandout() {
       const statusEl = document.getElementById('gemini-api-status');
       const outWrap = document.getElementById('gemini-handout-output-wrap');
       const outEl = document.getElementById('gemini-handout-output');
       const renderedEl = document.getElementById('gemini-handout-rendered');
       const autoPrint = document.getElementById('gemini-auto-print-chk')?.checked;
       const modelId = getSelectedGeminiModel();
+      const apiKey = getCleanApiKey();
+      const baseUrl = getCleanBaseUrl();
 
-      let apiKey = (keyInput?.value || '').trim();
-      if (!apiKey) {
-        try { apiKey = localStorage.getItem('THU_PKU_GEMINI_API_KEY') || ''; } catch (e) {}
-      }
       if (!apiKey) {
         statusEl.textContent = '请先填入你的 Gemini API Key，或使用左侧「零配置一键复制」方式。';
         showToast('未检测到 API Key，请先粘贴保存或使用一键复制');
         return;
       }
-      statusEl.textContent = `正在使用 ${modelId} 生成专题讲义并排版...`;
-      try {
-        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': apiKey
-          },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: buildGeminiHandoutPrompt() }] }]
-          })
-        });
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        const data = await resp.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!text) throw new Error('返回内容为空');
 
-        outEl.textContent = text;
-        const a4Html = renderMarkdownToA4Html(text, modelId);
+      const payload = JSON.stringify({
+        contents: [{ parts: [{ text: buildGeminiHandoutPrompt() }] }]
+      });
+
+      statusEl.textContent = `正在流式连接 ${modelId} 生成专题讲义（边思考边输出，防超时）...`;
+      outWrap.classList.remove('hidden');
+      renderedEl.innerHTML = '<div class="text-xs text-slate-500 py-6 text-center">正在接收模型流式输出，请稍候...</div>';
+
+      try {
+        // Use SSE streaming with ?key= (avoids Safari custom-header CORS preflight & long-wait Load failed timeouts)
+        const streamUrl = `${baseUrl}/v1beta/models/${encodeURIComponent(modelId)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
+        const resp = await fetch(streamUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload
+        });
+
+        if (!resp.ok) {
+          const errText = await resp.text();
+          let detail = errText.slice(0, 160);
+          try { detail = JSON.parse(errText)?.error?.message || detail; } catch (e) {}
+          throw new Error(`HTTP ${resp.status} - ${detail}`);
+        }
+
+        let fullText = '';
+        if (resp.body && resp.body.getReader) {
+          const reader = resp.body.getReader();
+          const decoder = new TextDecoder('utf-8');
+          let buffer = '';
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop() || '';
+            for (const line of lines) {
+              const trimmed = line.trim();
+              if (!trimmed.startsWith('data:')) continue;
+              const jsonStr = trimmed.slice(5).trim();
+              if (!jsonStr || jsonStr === '[DONE]') continue;
+              try {
+                const chunk = JSON.parse(jsonStr);
+                const parts = chunk?.candidates?.[0]?.content?.parts || [];
+                for (const p of parts) {
+                  if (p.text) fullText += p.text;
+                }
+                if (fullText) {
+                  renderedEl.innerHTML = renderMarkdownToA4Html(fullText, modelId);
+                }
+              } catch (e) {}
+            }
+          }
+        } else {
+          // Fallback for browsers without readable stream
+          const fbResp = await fetch(`${baseUrl}/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload
+          });
+          const data = await fbResp.json();
+          fullText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        }
+
+        if (!fullText) throw new Error('模型返回内容为空，请确认当前 Key 是否拥有该模型权限');
+
+        outEl.textContent = fullText;
+        const a4Html = renderMarkdownToA4Html(fullText, modelId);
         renderedEl.innerHTML = a4Html;
         document.getElementById('print-sheet-root').innerHTML = a4Html;
-        outWrap.classList.remove('hidden');
-        statusEl.textContent = `已通过 ${modelId} 生成并排版完成！`;
+        statusEl.textContent = `✅ 已通过 ${modelId} 流式生成并排版完成！`;
         showToast('A4 专题讲义已渲染完成');
 
         if (autoPrint) {
-          setTimeout(() => window.print(), 250);
+          setTimeout(() => window.print(), 300);
         }
       } catch (err) {
-        statusEl.textContent = `调用 ${modelId} 失败（${err.message}；注意 gemini-4-neon/carbon 需开启 Paid Tier，免费密钥可切至 gemini-4-hydrogen）。`;
-        showToast('API 直连失败，可切换模型或改用一键复制方式');
+        const isNet = /Load failed|Failed to fetch|NetworkError/i.test(err.message);
+        statusEl.textContent = isNet
+          ? `❌ 网络断开 (${err.message})：请先点上方「检测连通性」；iPad 上常见原因是 VPN 未开全局代理或节点在香港，请切美/日/新节点。`
+          : `❌ 调用 ${modelId} 失败：${err.message}`;
+        showToast(isNet ? '网络被拦截，请点「检测连通性」排查 VPN 节点' : '调用失败，请查看下方具体错误原因');
       }
     }
 
@@ -2261,12 +2361,36 @@
       document.getElementById('btn-copy-gemini-desktop').addEventListener('click', () => {
         copyTextSafe(buildGeminiHandoutPrompt(), '已复制当前错题讲义协作包！直接粘贴给 Gemini 即可开始编写讲义');
       });
+      try {
+        const savedBase = localStorage.getItem('THU_PKU_GEMINI_BASE_URL');
+        if (savedBase) document.getElementById('gemini-base-url-input').value = savedBase;
+      } catch (e) {}
+
+      document.getElementById('btn-toggle-key-vis').addEventListener('click', () => {
+        const inp = document.getElementById('gemini-api-key-input');
+        const btn = document.getElementById('btn-toggle-key-vis');
+        const isPwd = inp.type === 'password';
+        inp.type = isPwd ? 'text' : 'password';
+        btn.textContent = isPwd ? '隐藏' : '显示';
+      });
+
+      document.getElementById('gemini-base-url-input').addEventListener('change', (e) => {
+        const val = e.target.value.trim();
+        try {
+          if (val) localStorage.setItem('THU_PKU_GEMINI_BASE_URL', val);
+          else localStorage.removeItem('THU_PKU_GEMINI_BASE_URL');
+        } catch (err) {}
+      });
+
+      document.getElementById('btn-test-gemini-conn').addEventListener('click', testGeminiConnection);
+
       document.getElementById('btn-save-api-key').addEventListener('click', () => {
-        const val = document.getElementById('gemini-api-key-input').value.trim();
+        const val = document.getElementById('gemini-api-key-input').value.replace(/[\s"'`]/g, '');
+        document.getElementById('gemini-api-key-input').value = val;
         try {
           if (val) localStorage.setItem('THU_PKU_GEMINI_API_KEY', val);
           else localStorage.removeItem('THU_PKU_GEMINI_API_KEY');
-          showToast(val ? 'API Key 已保存在本机浏览器中' : '已清除本机 API Key');
+          showToast(val ? 'API Key 已自动去空格并保存在本机浏览器中' : '已清除本机 API Key');
         } catch (e) {
           showToast('当前预览环境不支持持久化保存 Key，请下载到桌面后保存');
         }
