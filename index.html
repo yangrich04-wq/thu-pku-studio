@@ -1,0 +1,2401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>清北错题诊断与强化训练系统 · 江西2028届物理类严师工作台</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%231C1917'/%3E%3Cg transform='translate(60,60)' stroke='%23D97757' stroke-width='5' stroke-linecap='round'%3E%3Cline x1='0' y1='-34' x2='0' y2='-16'/%3E%3Cline x1='0' y1='16' x2='0' y2='34'/%3E%3Cline x1='-34' y1='0' x2='-16' y2='0'/%3E%3Cline x1='16' y1='0' x2='34' y2='0'/%3E%3Cline x1='-24' y1='-24' x2='-11.5' y2='-11.5'/%3E%3Cline x1='11.5' y1='11.5' x2='24' y2='24'/%3E%3Cline x1='24' y1='-24' x2='11.5' y2='-11.5'/%3E%3Cline x1='-11.5' y1='11.5' x2='-24' y2='24'/%3E%3C/g%3E%3Ccircle cx='60' cy='60' r='8.5' fill='%23FAF8F5'/%3E%3Ccircle cx='60' cy='60' r='3.5' fill='%23C8613E'/%3E%3C/svg%3E" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: #FAF8F5;
+      color: #1C1917;
+    }
+    .font-editorial {
+      font-family: 'Noto Serif SC', Georgia, 'Songti SC', serif;
+    }
+    .cover-paper-bg {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(217, 119, 87, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(168, 162, 158, 0.14) 0%, transparent 48%),
+        linear-gradient(135deg, #FBF9F5 0%, #F4EFE6 100%);
+    }
+    .math-formula {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+      background: #f1f5f9;
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: #1e293b;
+      font-size: 0.95em;
+    }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Print / PDF Export Stylesheet */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 15mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10.5pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-sheet-root {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-page-break {
+        break-before: page;
+        page-break-before: always;
+      }
+    }
+  </style>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#1C1917" />
+</head>
+<body class="antialiased overflow-x-hidden">
+  <div id="app-shell" class="min-h-screen flex flex-col lg:flex-row no-print">
+    <!-- Mobile Header -->
+    <header class="lg:hidden bg-[#1C1917] text-[#FAF8F5] px-4 py-3 flex items-center justify-between sticky top-0 z-40 border-b border-stone-800">
+      <div class="flex items-center gap-2.5">
+        <svg viewBox="0 0 120 120" class="w-8 h-8 shrink-0 rounded-xl shadow-md" fill="none" aria-hidden="true">
+  <rect width="120" height="120" rx="28" fill="#1C1917"/>
+  <rect x="6" y="6" width="108" height="108" rx="22" stroke="#D97757" stroke-opacity="0.35" stroke-width="2"/>
+  <g transform="translate(60,60)">
+    <g stroke="#D97757" stroke-width="5" stroke-linecap="round">
+      <line x1="0" y1="-34" x2="0" y2="-16"/><line x1="0" y1="16" x2="0" y2="34"/>
+      <line x1="-34" y1="0" x2="-16" y2="0"/><line x1="16" y1="0" x2="34" y2="0"/>
+      <line x1="-24" y1="-24" x2="-11.5" y2="-11.5"/><line x1="11.5" y1="11.5" x2="24" y2="24"/>
+      <line x1="24" y1="-24" x2="11.5" y2="-11.5"/><line x1="-11.5" y1="11.5" x2="-24" y2="24"/>
+    </g>
+    <g stroke="#F3DFD5" stroke-width="2.6" stroke-linecap="round" opacity="0.9">
+      <line x1="-11.5" y1="-27.8" x2="-6.5" y2="-15.8"/><line x1="11.5" y1="27.8" x2="6.5" y2="15.8"/>
+      <line x1="27.8" y1="-11.5" x2="15.8" y2="-6.5"/><line x1="-27.8" y1="11.5" x2="-15.8" y2="6.5"/>
+      <line x1="11.5" y1="-27.8" x2="6.5" y2="-15.8"/><line x1="-11.5" y1="27.8" x2="-6.5" y2="15.8"/>
+      <line x1="27.8" y1="11.5" x2="15.8" y2="6.5"/><line x1="-27.8" y1="-11.5" x2="-15.8" y2="-6.5"/>
+    </g>
+    <circle cx="0" cy="0" r="8.5" fill="#FAF8F5"/><circle cx="0" cy="0" r="3.5" fill="#C8613E"/>
+  </g>
+</svg>
+        <div>
+          <div class="font-editorial font-bold text-sm leading-tight tracking-wide">清北精研录</div>
+          <div class="text-[11px] text-stone-400">江西2028物理类 · 高二上</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="mobile-quick-add" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-xs font-semibold flex items-center gap-1">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>录错题
+        </button>
+        <button id="mobile-menu-btn" class="p-2 rounded-lg bg-slate-800 text-slate-200" aria-label="打开菜单">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-slate-950/60 z-40 hidden lg:hidden"></div>
+
+    <!-- Left Enterprise Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-[#1C1917] text-stone-200 flex flex-col border-r border-stone-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+      <div class="p-5 border-b border-stone-800/90">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <svg viewBox="0 0 120 120" class="w-9 h-9 shrink-0 rounded-xl shadow-md" fill="none" aria-hidden="true">
+  <rect width="120" height="120" rx="28" fill="#1C1917"/>
+  <rect x="6" y="6" width="108" height="108" rx="22" stroke="#D97757" stroke-opacity="0.35" stroke-width="2"/>
+  <g transform="translate(60,60)">
+    <g stroke="#D97757" stroke-width="5" stroke-linecap="round">
+      <line x1="0" y1="-34" x2="0" y2="-16"/><line x1="0" y1="16" x2="0" y2="34"/>
+      <line x1="-34" y1="0" x2="-16" y2="0"/><line x1="16" y1="0" x2="34" y2="0"/>
+      <line x1="-24" y1="-24" x2="-11.5" y2="-11.5"/><line x1="11.5" y1="11.5" x2="24" y2="24"/>
+      <line x1="24" y1="-24" x2="11.5" y2="-11.5"/><line x1="-11.5" y1="11.5" x2="-24" y2="24"/>
+    </g>
+    <g stroke="#F3DFD5" stroke-width="2.6" stroke-linecap="round" opacity="0.9">
+      <line x1="-11.5" y1="-27.8" x2="-6.5" y2="-15.8"/><line x1="11.5" y1="27.8" x2="6.5" y2="15.8"/>
+      <line x1="27.8" y1="-11.5" x2="15.8" y2="-6.5"/><line x1="-27.8" y1="11.5" x2="-15.8" y2="6.5"/>
+      <line x1="11.5" y1="-27.8" x2="6.5" y2="-15.8"/><line x1="-11.5" y1="27.8" x2="-6.5" y2="15.8"/>
+      <line x1="27.8" y1="11.5" x2="15.8" y2="6.5"/><line x1="-27.8" y1="-11.5" x2="-15.8" y2="-6.5"/>
+    </g>
+    <circle cx="0" cy="0" r="8.5" fill="#FAF8F5"/><circle cx="0" cy="0" r="3.5" fill="#C8613E"/>
+  </g>
+</svg>
+            <div>
+              <h1 class="font-editorial font-bold text-[#FAF8F5] text-sm tracking-wide">清北精研录 · Studio</h1>
+              <p class="text-[11px] text-stone-400">江西2028届 · 高二上攻坚版</p>
+            </div>
+          </div>
+          <button id="close-sidebar-btn" class="lg:hidden p-1 text-slate-400 hover:text-white">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div class="mt-4 bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>距2028江西高考</span>
+            <span id="countdown-days" class="font-bold text-amber-400">-- 天</span>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-xs">
+            <span class="text-slate-300">错题清零率</span>
+            <span id="sidebar-mastery-pct" class="font-bold text-emerald-400">0%</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
+            <div id="sidebar-mastery-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto scrollbar-thin">
+        <button data-nav="vault" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors bg-[#C8613E] text-white shadow-sm">
+          <span class="flex items-center gap-2.5"><i data-lucide="layers" class="w-4 h-4"></i>错题精研库</span>
+          <span id="nav-count-vault" class="text-[11px] px-2 py-0.5 rounded-full bg-white/15 font-semibold">6</span>
+        </button>
+        <button data-nav="publish" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-white transition-colors">
+          <span class="flex items-center gap-2.5"><i data-lucide="plus-circle" class="w-4 h-4"></i>发布新错题</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">自动配题</span>
+        </button>
+        <button data-nav="paper" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-white transition-colors">
+          <span class="flex items-center gap-2.5"><i data-lucide="printer" class="w-4 h-4"></i>组卷与 PDF 打印</span>
+          <span id="nav-count-paper" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold">0</span>
+        </button>
+        <button data-nav="gap" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-white transition-colors">
+          <span class="flex items-center gap-2.5"><i data-lucide="target" class="w-4 h-4"></i>清北差距诊断仪</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-semibold">严师</span>
+        </button>
+        <button data-nav="desktop" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-white transition-colors">
+          <span class="flex items-center gap-2.5"><i data-lucide="hard-drive-download" class="w-4 h-4"></i>桌面下载与拓展</span>
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-slate-800 space-y-2">
+        <button id="btn-download-desktop-side" class="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold flex items-center justify-center gap-2 transition-colors border border-slate-700">
+          <i data-lucide="download" class="w-3.5 h-3.5 text-indigo-400"></i>保存完整 App 到桌面
+        </button>
+        <div class="text-[11px] text-slate-500 text-center leading-relaxed">
+          数据本地持久化 · 江西新高考Ⅰ卷+自主选考
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Command Bar -->
+      <div class="bg-white border-b border-slate-200 px-4 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <h2 id="view-title" class="text-lg font-bold text-slate-900 tracking-tight">错题精研库 · 永久掌握工作台</h2>
+          <span id="view-badge" class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+            严师模式已开启
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="top-btn-publish" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors">
+            <i data-lucide="plus" class="w-4 h-4"></i>直接发错题
+          </button>
+          <button id="top-btn-paper" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors">
+            <i data-lucide="file-text" class="w-4 h-4"></i>生成强化卷 / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Content Views Container -->
+      <div class="flex-1 p-4 lg:p-8 max-w-7xl w-full mx-auto">
+
+        <!-- ==================== VIEW 1: MISTAKE VAULT ==================== -->
+        <section id="view-vault" class="space-y-6">
+          <!-- Claude x Muse Editorial Cover Banner -->
+          <div id="editorial-cover" class="cover-paper-bg rounded-3xl border border-[#E6DFD3] p-6 sm:p-8 shadow-sm relative overflow-hidden">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div class="flex items-start gap-5">
+                <svg viewBox="0 0 120 120" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl shadow-xl" fill="none" aria-hidden="true">
+  <rect width="120" height="120" rx="28" fill="#1C1917"/>
+  <rect x="6" y="6" width="108" height="108" rx="22" stroke="#D97757" stroke-opacity="0.35" stroke-width="1.8"/>
+  <g transform="translate(60,60)">
+    <g stroke="#D97757" stroke-width="4.4" stroke-linecap="round">
+      <line x1="0" y1="-34" x2="0" y2="-16"/><line x1="0" y1="16" x2="0" y2="34"/>
+      <line x1="-34" y1="0" x2="-16" y2="0"/><line x1="16" y1="0" x2="34" y2="0"/>
+      <line x1="-24" y1="-24" x2="-11.5" y2="-11.5"/><line x1="11.5" y1="11.5" x2="24" y2="24"/>
+      <line x1="24" y1="-24" x2="11.5" y2="-11.5"/><line x1="-11.5" y1="11.5" x2="-24" y2="24"/>
+    </g>
+    <g stroke="#F3DFD5" stroke-width="2.4" stroke-linecap="round" opacity="0.9">
+      <line x1="-11.5" y1="-27.8" x2="-6.5" y2="-15.8"/><line x1="11.5" y1="27.8" x2="6.5" y2="15.8"/>
+      <line x1="27.8" y1="-11.5" x2="15.8" y2="-6.5"/><line x1="-27.8" y1="11.5" x2="-15.8" y2="6.5"/>
+      <line x1="11.5" y1="-27.8" x2="6.5" y2="-15.8"/><line x1="-11.5" y1="27.8" x2="-6.5" y2="15.8"/>
+      <line x1="27.8" y1="11.5" x2="15.8" y2="6.5"/><line x1="-27.8" y1="-11.5" x2="-15.8" y2="-6.5"/>
+    </g>
+    <circle cx="0" cy="0" r="8.5" fill="#FAF8F5"/><circle cx="0" cy="0" r="3.5" fill="#C8613E"/>
+  </g>
+</svg>
+                <div class="space-y-1.5">
+                  <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#C8613E]/10 border border-[#C8613E]/25 text-[#A84A2A] text-[11px] font-semibold tracking-wide">
+                    <span>JIANGXI 2028 · TSINGHUA / PKU STUDIO</span>
+                  </div>
+                  <h2 class="font-editorial text-2xl sm:text-3xl font-black text-[#1C1917] tracking-tight leading-snug">
+                    清北精研录 · 错题诊断与思维工作台
+                  </h2>
+                  <p class="text-xs sm:text-sm text-stone-600 max-w-2xl leading-relaxed">
+                    以十年新课标Ⅰ卷与江西自主真题为尺，以强基与竞赛视野为桥。把每一道高二错题沉淀为可复用、可打印、可直连 Gemini 4 Neon / Carbon 的个人学术资产。
+                  </p>
+                </div>
+              </div>
+              <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+                <button id="cover-btn-publish" class="px-4 py-2.5 rounded-xl bg-[#1C1917] hover:bg-stone-800 text-[#FAF8F5] text-xs font-semibold shadow-sm transition-colors flex items-center gap-1.5">
+                  <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-[#D97757]"></i>录入今日错题
+                </button>
+                <button id="cover-btn-gap" class="px-4 py-2.5 rounded-xl bg-white hover:bg-stone-50 text-[#1C1917] border border-[#DDD5C7] text-xs font-semibold transition-colors flex items-center gap-1.5">
+                  <i data-lucide="compass" class="w-3.5 h-3.5 text-[#C8613E]"></i>清北位次诊断
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Strip -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+                <span>在库压轴错题</span>
+                <i data-lucide="database" class="w-4 h-4 text-indigo-500"></i>
+              </div>
+              <div id="kpi-total" class="text-2xl font-extrabold text-slate-900 mt-1.5">6</div>
+              <div class="text-[11px] text-slate-500 mt-1">覆盖高二上核心拉分模块</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-rose-200/80 p-4 shadow-sm bg-rose-50/30">
+              <div class="flex items-center justify-between text-xs font-medium text-rose-700">
+                <span>红灯高危（未掌握）</span>
+                <i data-lucide="alert-octagon" class="w-4 h-4 text-rose-500"></i>
+              </div>
+              <div id="kpi-red" class="text-2xl font-extrabold text-rose-600 mt-1.5">0</div>
+              <div class="text-[11px] text-rose-600/80 mt-1">必须48小时内独立盲写清零</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-amber-200/80 p-4 shadow-sm bg-amber-50/30">
+              <div class="flex items-center justify-between text-xs font-medium text-amber-700">
+                <span>黄灯波动（易再错）</span>
+                <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500"></i>
+              </div>
+              <div id="kpi-yellow" class="text-2xl font-extrabold text-amber-600 mt-1.5">0</div>
+              <div class="text-[11px] text-amber-700/80 mt-1">需刷近10年真题+名校变式加固</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-emerald-200/80 p-4 shadow-sm bg-emerald-50/30">
+              <div class="flex items-center justify-between text-xs font-medium text-emerald-700">
+                <span>绿灯（永久掌握）</span>
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i>
+              </div>
+              <div id="kpi-green" class="text-2xl font-extrabold text-emerald-600 mt-1.5">0</div>
+              <div class="text-[11px] text-emerald-700/80 mt-1">通过3项盲写检核+强基迁移</div>
+            </div>
+          </div>
+
+          <!-- Filter & Search Bar -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="filter-search" type="text" placeholder="搜索题干、考点（如：非对称韦达、速度空间、Kp、极点极线）..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="filter-subject" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium bg-slate-50 text-slate-700 focus:outline-none focus:border-indigo-500">
+                <option value="all">全部学科</option>
+                <option value="数学">数学（新课标Ⅰ卷）</option>
+                <option value="物理">物理（江西自主）</option>
+                <option value="化学">化学（江西自主）</option>
+                <option value="英语/语文">英语/语文</option>
+              </select>
+              <select id="filter-status" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium bg-slate-50 text-slate-700 focus:outline-none focus:border-indigo-500">
+                <option value="all">全部掌握度</option>
+                <option value="red">🔴 红灯未掌握</option>
+                <option value="yellow">🟡 黄灯易错</option>
+                <option value="green">🟢 绿灯永久掌握</option>
+              </select>
+              <select id="filter-cause" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium bg-slate-50 text-slate-700 focus:outline-none focus:border-indigo-500">
+                <option value="all">全部错因</option>
+                <option value="概念/模型漏洞">概念/模型漏洞</option>
+                <option value="算理/计算崩盘">算理/计算崩盘</option>
+                <option value="审题/隐含条件漏读">审题/隐含条件漏读</option>
+                <option value="压轴思维断层">压轴思维断层</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Split Layout: Mistake List + Deep 6-Layer Inspector -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+            <!-- Left List -->
+            <div class="xl:col-span-4 space-y-3" id="mistake-list-container"></div>
+
+            <!-- Right Deep Inspector -->
+            <div class="xl:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" id="mistake-detail-container">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: PUBLISH NEW MISTAKE ==================== -->
+        <section id="view-publish" class="hidden space-y-6">
+          <div class="bg-slate-900 text-white rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-semibold border border-indigo-400/30">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>智能匹配近10年真题 + 强基竞赛桥接
+              </span>
+              <h3 class="text-xl font-bold mt-2">直接发布你的高二错题</h3>
+              <p class="text-sm text-slate-300 mt-1">写清楚你当时到底卡在哪一步，别写“粗心”两个字——清北考生字典里没有“粗心”，只有“算理不过关”或“条件转化缺失”。</p>
+            </div>
+            <button id="btn-fill-demo-mistake" class="shrink-0 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/20 transition-colors">
+              一键填入高二典型例题体验
+            </button>
+          </div>
+
+          <form id="publish-form" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">学科 *</label>
+                <select id="pub-subject" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+                  <option value="数学">数学（全国新课标Ⅰ卷）</option>
+                  <option value="物理">物理（江西自主命题）</option>
+                  <option value="化学">化学（江西自主命题）</option>
+                  <option value="英语/语文">英语/语文</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">核心模块（决定真题与强基自动匹配）*</label>
+                <select id="pub-module" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+                  <option value="圆锥曲线与解析几何">圆锥曲线与解析几何</option>
+                  <option value="数列与新定义压轴">数列与新定义压轴</option>
+                  <option value="空间向量与立体几何">空间向量与立体几何</option>
+                  <option value="导数与函数综合">导数与函数综合</option>
+                  <option value="带电粒子在电磁场中运动">带电粒子在电磁场中运动</option>
+                  <option value="静电场与恒定电流">静电场与恒定电流</option>
+                  <option value="化学反应速率与平衡">化学反应速率与平衡</option>
+                  <option value="水溶液中的离子平衡">水溶液中的离子平衡</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">严师错因定性 *</label>
+                <select id="pub-cause" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+                  <option value="压轴思维断层">压轴思维断层（缺乏高阶转化/二级结论）</option>
+                  <option value="算理/计算崩盘">算理/计算崩盘（联立化简失控/耗时过长）</option>
+                  <option value="概念/模型漏洞">概念/模型漏洞（物理图景或定理适用条件错）</option>
+                  <option value="审题/隐含条件漏读">审题/隐含条件漏读（漏用条件/边界分类不全）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">错题标题（一句话点出核心陷阱）*</label>
+                <input id="pub-title" type="text" required placeholder="例如：椭圆过定点直线斜率之和非对称韦达化简卡死" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">难度评级</label>
+                <select id="pub-difficulty" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+                  <option value="5">★★★★★ 清北拉分压轴</option>
+                  <option value="4" selected>★★★★☆ 985/C9 重点区分</option>
+                  <option value="3">★★★☆☆ 中档必拿（绝对不能错）</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">原题题干 *</label>
+              <textarea id="pub-question" rows="4" required placeholder="粘贴或输入完整题干，关键条件请保留完整..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-rose-700 mb-1.5">我的错误做法 / 卡壳断点 *</label>
+                <textarea id="pub-wrong" rows="3" required placeholder="如实写下考场当时怎么想的、哪一步开始算不下去或漏了讨论..." class="w-full px-3.5 py-2.5 rounded-xl border border-rose-200 bg-rose-50/30 text-sm focus:ring-2 focus:ring-rose-500/20 focus:border-rose-400"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-emerald-700 mb-1.5">标准正解与破局关键 *</label>
+                <textarea id="pub-solution" rows="3" required placeholder="写出核心切入点（如：平移坐标系齐次化、速度空间映射、电荷守恒联立等）..." class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50/30 text-sm focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400"></textarea>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">上传错题原图 / 手写演算照片（可选，将随 App 离线保存）</label>
+              <div class="flex flex-wrap items-center gap-4">
+                <input id="pub-image" type="file" accept="image/*" class="text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer" />
+                <button type="button" id="pub-clear-img" class="hidden text-xs text-rose-600 hover:underline font-medium">移除图片</button>
+              </div>
+              <div id="pub-img-preview-wrap" class="hidden mt-3">
+                <img id="pub-img-preview" alt="错题预览图" class="max-h-48 rounded-xl border border-slate-200 object-contain" />
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+                <input id="pub-auto-paper" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                发布后自动加入【强化训练卷】待打印队列
+              </label>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm flex items-center gap-2 transition-colors">
+                <i data-lucide="send" class="w-4 h-4"></i>发布错题并生成严师诊断 + 10年真题包
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ==================== VIEW 3: CUSTOM DRILL & PDF STUDIO ==================== -->
+        <section id="view-paper" class="hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Left Paper Configurator -->
+            <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                  <i data-lucide="sliders-horizontal" class="w-4 h-4 text-indigo-600"></i>强化练习卷定制台
+                </h3>
+                <span id="paper-selected-badge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">已选 0 题</span>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">试卷主标题</label>
+                <input id="paper-title-input" type="text" value="2028届江西物理类 · 清北定向错题清零强化训练卷" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">建议限时（分钟）</label>
+                  <input id="paper-time-input" type="number" min="15" max="180" value="60" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">答题留白高度</label>
+                  <select id="paper-space-input" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium">
+                    <option value="compact">紧凑（刷思路）</option>
+                    <option value="standard" selected>标准考试留白</option>
+                    <option value="large">大题演草留白</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="space-y-2 pt-2 border-t border-slate-100">
+                <div class="text-xs font-bold text-slate-700">快速一键选卷策略</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-quick-select="red" class="quick-select-btn px-2.5 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-semibold hover:bg-rose-100 transition-colors">仅选红灯未掌握</button>
+                  <button type="button" data-quick-select="math" class="quick-select-btn px-2.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-700 text-xs font-semibold hover:bg-indigo-100 transition-colors">数学压轴专项</button>
+                  <button type="button" data-quick-select="physics" class="quick-select-btn px-2.5 py-2 rounded-xl border border-sky-200 bg-sky-50 text-sky-700 text-xs font-semibold hover:bg-sky-100 transition-colors">物理电磁专项</button>
+                  <button type="button" data-quick-select="all" class="quick-select-btn px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold hover:bg-slate-100 transition-colors">全库综合清零</button>
+                </div>
+              </div>
+
+              <div class="space-y-2 pt-2 border-t border-slate-100">
+                <div class="text-xs font-bold text-slate-700">附带强化模块（勾选即实时入卷）</div>
+                <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                  <input id="opt-inc-gaokao" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600" />附带近10年高考同源真题（每题选1-2道）
+                </label>
+                <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                  <input id="opt-inc-mock" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600" />附带名校优势模考压轴变式
+                </label>
+                <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                  <input id="opt-inc-bridge" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600" />附带清北强基/竞赛降维拓展思考题
+                </label>
+                <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                  <input id="opt-inc-answers" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600" />末尾分页生成【独立严师答案与解析卷】
+                </label>
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 space-y-2">
+                <div class="text-xs font-bold text-slate-700 mb-1">手动勾选入卷错题</div>
+                <div id="paper-checklist-box" class="max-h-52 overflow-y-auto scrollbar-thin space-y-1.5 pr-1"></div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-200 space-y-2">
+                <button id="btn-print-pdf" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition-colors">
+                  <i data-lucide="printer" class="w-4 h-4"></i>打印 / 导出高清 A4 PDF
+                </button>
+                <button id="btn-export-paper-html" class="w-full py-2 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                  <i data-lucide="file-down" class="w-4 h-4"></i>下载独立强化试卷 (.html 可直接打印)
+                </button>
+                <button id="btn-copy-gemini-prompt" class="w-full py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>一键复制 Gemini 讲义定制数据包
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Live A4 Preview -->
+            <div class="lg:col-span-8">
+              <div class="bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5 mb-4 flex items-center justify-between text-xs text-amber-900">
+                <span class="flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 text-amber-600"></i>点击左侧「打印 / 导出高清 A4 PDF」，在打印弹窗中选择「另存为 PDF」即可获得带装订线与独立解析页的纸质/PDF试卷。</span>
+              </div>
+              <div id="paper-preview-surface" class="bg-white rounded-2xl border border-slate-300 shadow-md p-6 md:p-10 min-h-[700px]">
+                <!-- Dynamically rendered A4 sheet preview -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: TSINGHUA/PKU GAP ANALYZER ==================== -->
+        <section id="view-gap" class="hidden space-y-6">
+          <!-- Strict Coach Banner -->
+          <div class="bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 text-white rounded-2xl p-6 shadow-lg border border-slate-800">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="space-y-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/30 text-rose-300 text-xs font-bold">
+                  <i data-lucide="flame" class="w-3.5 h-3.5"></i>江西物理类清北严师诊断台 · 客观定位 · 精准提分
+                </div>
+                <h3 class="text-xl lg:text-2xl font-extrabold tracking-tight">离考上清北，你到底还差在哪里？</h3>
+                <p class="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
+                  2024年江西省55.26万考生中，物理类681分以上仅 <strong class="text-amber-300">34人</strong>，679分累计仅 <strong class="text-amber-300">52人</strong>。裸分冲清北必须杀进全省前50–80名（约680–689分）；清北强基计划综合成绩中高考占85%、校测占15%，入围线较统招低5–30分，但校测直逼联赛一试难度。请如实拖入你高二上最近一次联考/月考成绩：
+                </p>
+              </div>
+              <div class="bg-white/10 backdrop-blur rounded-2xl p-4 border border-white/15 text-center shrink-0 min-w-[180px]">
+                <div class="text-xs text-slate-300">当前折算总分 / 清北线(685)</div>
+                <div class="mt-1 flex items-baseline justify-center gap-1">
+                  <span id="gap-total-score" class="text-3xl font-black text-white">614</span>
+                  <span class="text-xs text-slate-400">/ 750</span>
+                </div>
+                <div id="gap-diff-badge" class="mt-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-500/25 text-rose-200 inline-block">
+                  距清北裸分差 71 分
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Score Sliders + Charts -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Score Inputs -->
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h4 class="font-bold text-slate-900 text-sm">高二上六科实测成绩录入（实时重算）</h4>
+                <button id="btn-reset-scores" class="text-xs text-indigo-600 hover:underline font-semibold">恢复默认</button>
+              </div>
+              <div id="score-sliders-container" class="space-y-3.5"></div>
+              <div class="pt-3 border-t border-slate-100 text-[11px] text-slate-500 leading-relaxed">
+                注：江西新高考物理类采用“3+1+2”赋分制（语数外原始分各150，物理原始分100，化学生物/技术赋分各100）。清北物理类目标拆解基准：语126 + 数140 + 外141 + 物94 + 化92 + 选92 = <strong>685分</strong>。
+              </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="lg:col-span-7 grid grid-cols-1 gap-6">
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                  <h4 class="font-bold text-slate-900 text-sm">六科得分率雷达图（当前水平 vs 江西清北标杆）</h4>
+                  <span class="text-[11px] text-slate-500">按满分百分比归一化</span>
+                </div>
+                <div class="relative h-72">
+                  <canvas id="radar-chart"></canvas>
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                  <h4 class="font-bold text-slate-900 text-sm">清北与顶尖 C9（AI/芯片/计算机梯队）分数落差对标</h4>
+                  <span class="text-[11px] text-slate-500">参考2024-2025全国/江西物理类投档基准</span>
+                </div>
+                <div class="relative h-60">
+                  <canvas id="tier-chart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Strict Diagnosis & Action Roadmap -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 bg-white rounded-2xl border border-rose-200 p-6 shadow-sm space-y-4">
+              <h4 class="font-extrabold text-rose-700 text-base flex items-center gap-2">
+                <i data-lucide="shield-alert" class="w-5 h-5"></i>导师诊断：当前核心短板与关键失分项
+              </h4>
+              <div id="strict-diagnosis-body" class="space-y-3 text-sm text-slate-700 leading-relaxed"></div>
+            </div>
+
+            <div class="lg:col-span-6 bg-white rounded-2xl border border-indigo-200 p-6 shadow-sm space-y-4">
+              <h4 class="font-extrabold text-indigo-800 text-base flex items-center gap-2">
+                <i data-lucide="compass" class="w-5 h-5"></i>2028届高二上 → 高三清北双轨强化执行方案
+              </h4>
+              <div id="roadmap-body" class="space-y-3 text-sm text-slate-700 leading-relaxed"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: DESKTOP DOWNLOAD & STUDY RADAR ==================== -->
+        <section id="view-desktop" class="hidden space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- GitHub Pages PWA Install Guide -->
+            <div class="md:col-span-2 bg-[#1C1917] text-[#FAF8F5] rounded-2xl border border-stone-800 p-6 shadow-sm space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <svg viewBox="0 0 120 120" class="w-9 h-9 shrink-0 rounded-xl shadow-md" fill="none" aria-hidden="true">
+  <rect width="120" height="120" rx="28" fill="#1C1917"/>
+  <rect x="6" y="6" width="108" height="108" rx="22" stroke="#D97757" stroke-opacity="0.35" stroke-width="2"/>
+  <g transform="translate(60,60)">
+    <g stroke="#D97757" stroke-width="5" stroke-linecap="round">
+      <line x1="0" y1="-34" x2="0" y2="-16"/><line x1="0" y1="16" x2="0" y2="34"/>
+      <line x1="-34" y1="0" x2="-16" y2="0"/><line x1="16" y1="0" x2="34" y2="0"/>
+      <line x1="-24" y1="-24" x2="-11.5" y2="-11.5"/><line x1="11.5" y1="11.5" x2="24" y2="24"/>
+      <line x1="24" y1="-24" x2="11.5" y2="-11.5"/><line x1="-11.5" y1="11.5" x2="-24" y2="24"/>
+    </g>
+    <g stroke="#F3DFD5" stroke-width="2.6" stroke-linecap="round" opacity="0.9">
+      <line x1="-11.5" y1="-27.8" x2="-6.5" y2="-15.8"/><line x1="11.5" y1="27.8" x2="6.5" y2="15.8"/>
+      <line x1="27.8" y1="-11.5" x2="15.8" y2="-6.5"/><line x1="-27.8" y1="11.5" x2="-15.8" y2="6.5"/>
+      <line x1="11.5" y1="-27.8" x2="6.5" y2="-15.8"/><line x1="-11.5" y1="27.8" x2="-6.5" y2="15.8"/>
+      <line x1="27.8" y1="11.5" x2="15.8" y2="6.5"/><line x1="-27.8" y1="-11.5" x2="-15.8" y2="-6.5"/>
+    </g>
+    <circle cx="0" cy="0" r="8.5" fill="#FAF8F5"/><circle cx="0" cy="0" r="3.5" fill="#C8613E"/>
+  </g>
+</svg>
+                  <div>
+                    <h3 class="font-editorial text-lg font-bold text-[#FAF8F5]">通过 GitHub Pages 安装为桌面独立 App（推荐 · 支持浏览器一键安装图标）</h3>
+                    <p class="text-xs text-stone-400 mt-0.5">如果预览窗口限制直接下载，用配套的 GitHub Pages 部署包上传即可获得永久专属网址，并用 Chrome/Edge 一键安装到桌面。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1 text-xs">
+                <div class="p-3.5 rounded-xl bg-stone-900/90 border border-stone-800 space-y-1">
+                  <div class="font-bold text-[#D97757]">第 1 步 · 新建公开仓库</div>
+                  <p class="text-stone-300 leading-relaxed">登录 GitHub，新建一个仓库（如 <code class="bg-stone-800 px-1 rounded">thu-pku-mistakes</code>），选择 Public。</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-stone-900/90 border border-stone-800 space-y-1">
+                  <div class="font-bold text-[#D97757]">第 2 步 · 拖拽上传 4 个文件</div>
+                  <p class="text-stone-300 leading-relaxed">解压我发给你的 ZIP 包，把里面的 <code class="bg-stone-800 px-1 rounded">index.html</code>、<code class="bg-stone-800 px-1 rounded">manifest.webmanifest</code>、<code class="bg-stone-800 px-1 rounded">icon.svg</code>、<code class="bg-stone-800 px-1 rounded">sw.js</code> 拖进仓库并 Commit。</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-stone-900/90 border border-stone-800 space-y-1">
+                  <div class="font-bold text-[#D97757]">第 3 步 · 开启 Pages 并安装到桌面</div>
+                  <p class="text-stone-300 leading-relaxed">在仓库 Settings → Pages 开启 main 分支部署；打开生成的网址后，点击浏览器地址栏右侧「安装」即可带着专属图标固定到电脑桌面！</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Standalone Desktop App Export -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+              <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                <i data-lucide="monitor-down" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">一键下载完整错题 App 到电脑桌面</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                点击下方按钮，系统会把你<strong>已经录入的全部错题、掌握状态、错题图片和六科成绩</strong>，连同完整的交互程序打包成一个独立单文件 <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">清北错题OS_江西2028桌面版.html</code>。保存到桌面后，双击即可用 Chrome/Edge 打开，支持随时增删错题和导出 PDF。
+              </p>
+              <button id="btn-download-desktop-main" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition-colors">
+                <i data-lucide="download" class="w-4 h-4"></i>立即打包下载到桌面 (.html)
+              </button>
+            </div>
+
+            <!-- JSON Backup & Restore -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <i data-lucide="database-backup" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">错题库 JSON 备份与跨设备迁移</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                每周日复盘结束后，建议导出一份 JSON 备份文件存到云盘或 U 盘，防止清理浏览器缓存导致高二高三积累的数百道核心错题丢失。
+              </p>
+              <div class="grid grid-cols-2 gap-3">
+                <button id="btn-export-json" class="py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+                  <i data-lucide="upload" class="w-4 h-4"></i>导出 JSON 备份
+                </button>
+                <label class="py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+                  <i data-lucide="folder-open" class="w-4 h-4"></i>导入 JSON 恢复
+                  <input id="input-import-json" type="file" accept=".json" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gemini Handout Collaboration Bridge -->
+          <div class="bg-white rounded-2xl border border-indigo-200 p-6 shadow-sm space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                  <i data-lucide="bot" class="w-5 h-5 text-indigo-600"></i>做讲义时联动 Gemini 深度工作（两种方式）
+                </h3>
+                <p class="text-xs text-slate-600 mt-1">平时在桌面直接双击本文件即可离线录错题并实时自动保存；需要生成深度专题讲义或最新变式题时，任选以下一种方式即可联动。</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-2.5">
+                <div class="text-xs font-bold text-emerald-800">方式一：零配置一键复制数据包（推荐 · 免费）</div>
+                <p class="text-xs text-slate-700 leading-relaxed">点击下方按钮，系统自动将你已勾选的错题、错因记录和当前六科成绩整理为标准指令。直接粘贴发给 Gemini，即可为你定制深度专题讲义、补齐最新联考真题或导出排版版 PDF。</p>
+                <button id="btn-copy-gemini-desktop" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>复制当前错题讲义协作包
+                </button>
+              </div>
+              <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 space-y-2.5">
+                <div class="text-xs font-bold text-indigo-800">方式二：桌面版直连 Gemini API 自动渲染 A4 PDF 讲义（进阶）</div>
+                <p class="text-xs text-slate-600 leading-relaxed">在桌面浏览器打开本文件时，填入你自己的 Google AI Studio API Key（仅存于本机浏览器），选择模型即可一键生成排版好的 A4 讲义并自动导出 PDF。</p>
+                <div class="flex gap-2">
+                  <input id="gemini-api-key-input" type="password" placeholder="粘贴你的 Gemini API Key (AIza...)" class="flex-1 px-3 py-1.5 rounded-lg border border-indigo-200 bg-white text-xs focus:outline-none focus:border-indigo-500" />
+                  <button id="btn-save-api-key" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shrink-0">保存 Key</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <select id="gemini-model-select" class="px-3 py-1.5 rounded-lg border border-indigo-200 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:border-indigo-500">
+                    <option value="gemini-4-neon">gemini-4-neon（Gemini 4 Neon · 旗舰均衡/需Paid Tier）</option>
+                    <option value="gemini-4-carbon">gemini-4-carbon（Gemini 4 Carbon · 最强数理推理/需Paid Tier）</option>
+                    <option value="gemini-4-hydrogen">gemini-4-hydrogen（Gemini 4 Hydrogen · 免费/付费均可用）</option>
+                    <option value="gemini-2.5-flash">gemini-2.5-flash（经典快速 · 免费额度高）</option>
+                    <option value="gemini-2.5-pro">gemini-2.5-pro（经典深度推理）</option>
+                    <option value="custom">自定义模型代码...</option>
+                  </select>
+                  <input id="gemini-custom-model-input" type="text" placeholder="输入模型 ID，如 gemini-3.8-flash" class="hidden px-3 py-1.5 rounded-lg border border-indigo-200 bg-white text-xs focus:outline-none focus:border-indigo-500" />
+                </div>
+                <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                  <input id="gemini-auto-print-chk" type="checkbox" checked class="w-3.5 h-3.5 rounded text-indigo-600" />
+                  生成完成后自动排版为 A4 讲义并弹出「另存为 PDF / 打印」窗口
+                </label>
+                <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                  <button id="btn-run-gemini-handout" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>直连 Gemini 生成专题强化讲义
+                  </button>
+                  <span id="gemini-api-status" class="text-[11px] text-slate-500"></span>
+                </div>
+              </div>
+            </div>
+            <div id="gemini-handout-output-wrap" class="hidden pt-4 border-t border-slate-200 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-indigo-900 flex items-center gap-1.5"><i data-lucide="file-check" class="w-4 h-4 text-indigo-600"></i>已渲染 A4 专题讲义预览（可直接存为 PDF）：</span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="btn-print-generated-handout" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1 transition-colors">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>打印 / 另存为 PDF
+                  </button>
+                  <button id="btn-download-generated-handout" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1 transition-colors">
+                    <i data-lucide="file-down" class="w-3.5 h-3.5"></i>下载 A4 讲义 (.html)
+                  </button>
+                  <button id="btn-copy-generated-handout" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors">复制讲义全文</button>
+                </div>
+              </div>
+              <div id="gemini-handout-rendered" class="p-6 md:p-8 rounded-2xl bg-white border border-slate-300 shadow-sm max-h-[520px] overflow-y-auto scrollbar-thin"></div>
+              <pre id="gemini-handout-output" class="hidden"></pre>
+            </div>
+          </div>
+
+          <!-- High-Value External & YouTube/X Study Radar -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">清北降维打击视野 · YouTube / X / 竞赛开源硬核学习雷达</h3>
+                <p class="text-xs text-slate-500 mt-0.5">高二上不要只埋头刷低水平重复题——每周抽出 1.5 小时看懂数学与物理的底层结构，做新课标Ⅰ卷第19题新定义和强基校测时会明显降维。</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                <div class="text-xs font-bold text-indigo-700">YouTube · 数理直觉重塑</div>
+                <div class="font-bold text-sm text-slate-900">3Blue1Brown / MIT OCW 18.01 & 8.02</div>
+                <p class="text-xs text-slate-600 leading-relaxed">重点看《线性代数的本质》（对应高二空间向量与仿射变换降维解圆锥曲线）以及 Walter Lewin 的电磁学实验与高斯定理直觉。</p>
+              </div>
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                <div class="text-xs font-bold text-sky-700">X (Twitter) & 竞赛社区 · 压轴思维追踪</div>
+                <div class="font-bold text-sm text-slate-900">AoPS / Olympiad Math & Physics Threads</div>
+                <p class="text-xs text-slate-600 leading-relaxed">重点检索关键词：<code class="bg-white px-1 rounded">Projective Geometry Conics</code>、<code class="bg-white px-1 rounded">Hodograph Cycloid Physics</code>、<code class="bg-white px-1 rounded">Discrete Inequalities</code>，专治高考新定义与强基压轴。</p>
+              </div>
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                <div class="text-xs font-bold text-amber-700">国内顶尖模考与强基真题雷达</div>
+                <div class="font-bold text-sm text-slate-900">T8联考 · 九师联盟 · 江西省重点中学协作体</div>
+                <p class="text-xs text-slate-600 leading-relaxed">高二下起按专题精刷：新课标Ⅰ卷近10年解答题 + 江西省重点中学协作体物理压轴 + 清华/北大近4年强基校测回忆版真题。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Dedicated Hidden Print Container (Becomes the ONLY visible element during window.print()) -->
+  <div id="print-sheet-root" class="hidden"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-xs font-medium flex items-center gap-2.5 no-print">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toast-msg">操作成功</span>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <h4 class="font-bold text-slate-900 text-base">确认删除该错题？</h4>
+      <p class="text-xs text-slate-600">删除后无法撤销。如果你已经永久掌握，建议改为「绿灯永久掌握」保留复盘记录。</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="modal-cancel-btn" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50">取消</button>
+        <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== GROUNDED REFERENCE DATA & TEMPLATES ====================
+    const STORAGE_KEY = 'THU_PKU_MISTAKE_OS_JX2028_V1';
+
+    const MODULE_TEMPLATES = {
+      '圆锥曲线与解析几何': {
+        gaokao10y: [
+          { year: '2024 新课标Ⅰ卷 第16题', tag: '椭圆与直线综合', content: '已知椭圆焦点与离心率条件，结合过定点直线截距/面积关系求参数。核心破局：先判几何对称性，再用设而不求与齐次化压低运算阶数。' },
+          { year: '2022 新高考Ⅰ卷 第21题', tag: '双曲线定点定值', content: '双曲线过定点弦的斜率之和/之积定值问题，经典非对称韦达结构。核心破局：利用点在曲线上代换消去 x₁x₂ 或直接平移坐标系齐次化。' },
+          { year: '2020 全国Ⅰ卷理 第20题', tag: '椭圆过定点证明', content: '已知椭圆上三点连线斜率之积为定值，证明直线恒过定点。核心破局：平移原点至定点，将椭圆与直线联立构造关于 y/x 的二次方程。' },
+          { year: '2018 全国Ⅰ卷理 第19题', tag: '椭圆角平分线/斜率和为0', content: '证明过椭圆焦点的两条直线与椭圆交点连线构成等角。核心破局：转化为 k₁ + k₂ = 0，通分后精准控制分子因式分解。' }
+        ],
+        topMocks: [
+          { source: '2025 广州一模（新课标Ⅰ卷风向标）', title: '抛物线焦点弦与切线交点轨迹最值', hint: '利用抛物线切线方程 x₀x = p(y + y₀) 与阿基米德三角形性质，3行秒出几何关系后再补代数过程。' },
+          { source: '2024 T8联考 数学第18题', title: '椭圆内接四边形面积最值与非对称韦达', hint: '结合仿射变换 x\' = x/a, y\' = y/b 将椭圆压缩为单位圆，先看穿最值取等条件（垂直直径），再写标准联立。' }
+        ],
+        bridge: {
+          strongBase: '清北强基校测高频将圆锥曲线与【极点极线】【调和点列】【仿射变换】结合，要求在5分钟内得出定点/定直线结论。',
+          olympiad: '全国高中数学联赛一试常考【光学性质】与【圆锥曲线系方程】（如过四点的曲线系 C₁ + λC₂ = 0），大幅缩减联立计算量。',
+          action: '强制掌握“平移齐次化”与“极点极线猜定点”两套武器：考场先用极点极线30秒锁定定点坐标，再倒推严格代数证明。'
+        },
+        extension: '深度思考：为什么非对称韦达（如 (y₁+1)/(y₂-1)）一定可以通过“利用两根和与两根积的线性关系消元”化为对称式？本质是直线方程提供了 x₁+x₂ 与 x₁x₂ 的一次恒等关系。'
+      },
+      '数列与新定义压轴': {
+        gaokao10y: [
+          { year: '2024 新课标Ⅰ卷 第19题', tag: '等差数列新定义压轴', content: '以等差数列为背景定义“可分数列”，考查构造性证明、归纳递推与奇偶分类。核心破局：从小规模 n=1,2,3 试探找周期与块状构造，绝不硬套传统通项公式。' },
+          { year: '2023 新课标Ⅰ卷 第20题', tag: '等差数列与不等式放缩', content: '结合数列前 n 项和与裂项放缩证明不等式。核心破局：先通过前几项估算放缩松紧度，决定保留首项还是前两项再裂项。' },
+          { year: '2019 全国Ⅰ卷理 第14/18题', tag: '递推构造等比与错位相减', content: 'Sn 与 an 混合递推求通项及求和。核心破局：做差消 Sn 时必须检验 n=1 是否满足，否则直接扣过程分。' }
+        ],
+        topMocks: [
+          { source: '2025 八省联考适应性测试', title: '数列递推与概率马尔可夫链交叉', hint: '把状态转移概率写成线性递推 pₙ₊₁ = a·pₙ + b，用不动点法瞬间求出稳态极限与通项。' },
+          { source: '2025 江西省重点中学协作体高三联考', title: '非线性递推数列的有界性与放缩', hint: '构造辅助函数 f(x) 利用单调性卡出上下界，再结合糖水不等式或裂项求和。' }
+        ],
+        bridge: {
+          strongBase: '清北强基数学极其偏爱【特征根法】【不动点法】【数学归纳法变体】以及离散组合构造，这与2024新课标Ⅰ卷第19题完全同源。',
+          olympiad: '联赛一试与二试入门常涉及【分式线性递推】【母函数初探】及【Stolz定理/切线放缩】处理数列极限与和式估计。',
+          action: '遇到新定义压轴题，强制执行“3步破冰法”：① 枚举 n=1,2,3 摸清结构；② 提取不变量/奇偶性；③ 用数学归纳法或分组构造封口。'
+        },
+        extension: '深度思考：对于递推 aₙ₊₁ = (p·aₙ + q)/(r·aₙ + s)，求不动点 x₁, x₂ 后构造 (aₙ - x₁)/(aₙ - x₂) 为什么必然是等比数列？试从莫比乌斯变换角度理解其保交比性质。'
+      },
+      '空间向量与立体几何': {
+        gaokao10y: [
+          { year: '2024 新课标Ⅰ卷 第17题', tag: '二面角与点面距综合', content: '结合空间几何体垂直证明与动点二面角正弦值求参数。核心破局：先用传统几何法证垂直找建系原点，再用向量坐标精准定参。' },
+          { year: '2021 新高考Ⅰ卷 第20题', tag: '探索性动点与线面角', content: '在棱台/四棱锥中判断是否存在动点使二面角为给定值。核心破局：设比例参数 λ∈[0,1]，法向量求完必须代入两向量点积=0做双校验。' },
+          { year: '2017 全国Ⅰ卷理 第18题', tag: '翻折问题与空间建系', content: '平面图形翻折成空间几何体求二面角余弦值。核心破局：死盯翻折过程中的“不变量”（垂直关系与折痕两侧高线）。' }
+        ],
+        topMocks: [
+          { source: '2025 八省联考（立体几何置第19题）', title: '空间动态截面与球面交线最值', hint: '不盲目建系！先用平面的基本公理（平行交线/相交交线）画出完整多边形截面，再转化成平面几何或外接球截面圆问题。' },
+          { source: '2024 九师联盟高二/高三名校联考', title: '三余弦定理与最小角定理秒杀动点轨迹', hint: '面对动线与定面成定角问题，立刻识别圆锥母线模型，截平面即得圆锥曲线轨迹！' }
+        ],
+        bridge: {
+          strongBase: '清北强基常考【空间向量叉乘】【混合积求四面体体积】【球面几何/内切球心公式 V = 1/3 S·r】，省去大量解方程时间。',
+          olympiad: '联赛立体几何强调【祖暅原理】【共面向量定理】及【空间射影变换】，避免纯坐标硬算导致的计算崩盘。',
+          action: '立几建系后，用三阶行列式/叉乘口算验证法向量（10秒内完成），并养成“法向量算完立刻与两个基向量做点乘验0”的铁律。'
+        },
+        extension: '深度思考：已知平面 α 内两条相交向量 u=(x₁,y₁,z₁), v=(x₂,y₂,z₂)，为什么叉乘 n = u × v 必然垂直于平面 α 且 |u × v| 等于平行四边形面积？'
+      },
+      '带电粒子在电磁场中运动': {
+        gaokao10y: [
+          { year: '2024 新课标卷 物理压轴题', tag: '速度空间(vx-vy)映射与组合场', content: '给出带电粒子在电场与磁场中运动的速度分量图像，结合“相同时间内速度曲线弧长相等”反推加速度大小恒定（qE = qvB）。核心破局：类比位移-速度与速度-加速度的微分对应关系，切忌把速度图当轨迹图！' },
+          { year: '2023 全国乙卷 物理第25题', tag: '有界磁场动态圆临界', content: '粒子以不同速度或不同方向射入有界磁场，求打到极板的最大范围。核心破局：熟练使用“放缩圆”（方向定、大小变）与“旋转圆”（大小定、方向变）。' },
+          { year: '2019 全国Ⅰ卷 物理第24题', tag: '拼接场周期性运动', content: '带电粒子在交替电场、磁场中往复运动求总时间与位置。核心破局：画大比例精准草图，用圆心角 θ = ωt 算时间，绝不用弧长除以速度绕弯。' }
+        ],
+        topMocks: [
+          { source: '2024 江西/九省联考物理压轴变式', title: '正交电磁场中的旋轮线(摆线)配速法', hint: '粒子初速度为0或任意值进入正交 E、B 场，直接构造虚拟速度 v₁ = E/B 使洛伦兹力平衡电场力，将复杂曲线分解为“匀速直线 + 匀速圆周”！' },
+          { source: '2025 江南十校/长郡雅礼名校联考', title: '磁聚焦与磁发散的几何对偶模型', hint: '只要粒子轨迹半径 R 等于圆形磁场区域半径 r，从同一点发散必平行射出，平行射入必汇聚同一点——考场直接几何秒杀。' }
+        ],
+        bridge: {
+          strongBase: '清北强基物理校测必考【配速法解摆线】【动量定理在变加速磁场中的积分应用 ΣqvBΔt = qBΔx】【速度空间图（Hodograph）】。',
+          olympiad: '全国中学生物理竞赛（CPhO）复赛常见【非均匀磁场绝热不变量】【拉莫尔进动】与【柱坐标系微分方程】，而微元动量定理 ∫F_L dt = qBΔr 是高考到竞赛的黄金桥梁。',
+          action: '务必纠正“只列方程不画受力与轨迹图”的习惯：读题必画三要素——圆心 O、半径 R=mv/qB、关键几何直角三角形（弦切角=1/2圆心角）。'
+        },
+        extension: '深度思考：在无重力的正交电磁场中，如果粒子运动轨迹不是圆周，为什么在任意水平位移 Δx 内，洛伦兹力的竖直冲量严格等于 qBΔx？这如何帮你免去微积分直接求出最高点速度？'
+      },
+      '静电场与恒定电流': {
+        gaokao10y: [
+          { year: '2024 江西新高考物理真题', tag: '静电场等势面与功能关系', content: '结合非匀强电场等势线/φ-x 图像判断场强大小与粒子电势能变化。核心破局：E = -dφ/dx（φ-x 图像斜率绝对值即场强大小），顺着电场线电势降落最快。' },
+          { year: '2022 全国甲卷 物理第21题', tag: '点电荷叠加与对称性', content: '正多边形顶点点电荷在中心及对称轴上的场强与电势叠加。核心破局：利用对称抵消与“填补法（挖补法）”把缺口转化为完整对称体叠加负电荷。' },
+          { year: '2020 全国Ⅰ卷 物理第20题', tag: '含容电路与动态平衡', content: '电容器极板移动、插入介质时 Q/U/E 变化及带电液滴平衡。核心破局：先判“接电源（U定）”还是“断开电源（Q定，此时 E ∝ 1/εr 与 d 无关）”。' }
+        ],
+        topMocks: [
+          { source: '2025 江西省重点中学协作体高二联考', title: '带电微粒在复合场（重力+静电场）的等效最高点', hint: '立刻合成等效重力 g\' = √(g² + (qE/m)²)，确定等效最低点与等效最高点，套用圆周运动临界 v_min = √(g\'R)。' },
+          { source: '2024 T8联考 物理第10题', title: '非均匀带电球壳/长直导线电场微元与高斯定理', hint: '记住均匀带电球壳内部场强恒为0，外部等效于电荷集中在球心——用高斯定理 10 秒检验结果。' }
+        ],
+        bridge: {
+          strongBase: '清北强基物理直接考查【高斯定理求对称带电体场强】【电像法（接地导体板旁点电荷）】【静电能与虚功原理】。',
+          olympiad: 'CPhO 预复赛高频使用【电像法】【静电场唯一性定理】以及【基尔霍夫方程组/戴维南等效电源】处理复杂非对称电阻网络。',
+          action: '高二上必须把“φ-x 图像斜率 = -E”和“E-x 图像面积 = Δφ”刻进肌肉记忆，并熟练使用等效电源法处理闭合电路功率极值。'
+        },
+        extension: '深度思考：为什么断开电源后只改变平行板电容器两板间距 d，极板间匀强电场强度 E 保持不变？从高斯定理 E = σ/ε₀ = Q/(ε₀S) 看一眼即透。'
+      },
+      '化学反应速率与平衡': {
+        gaokao10y: [
+          { year: '2024 江西新高考化学真题', tag: '多重平衡 Kp 计算与选择性', content: '工业催化体系中主副反应并存，结合总压 p 与平衡转化率计算分压平衡常数 Kp 及目标产物选择性。核心破局：严格列“始-变-平”三段式，分压 p_i = p_总 × (n_i / n_总)，绝不能漏算惰性气体或副产物总物质的量！' },
+          { year: '2023 全国新课标卷 化学第29题', tag: '速率方程与温度拐点分析', content: '给定正逆反应速率常数 k正/k逆 与活化能 Ea，分析升温后转化率“先升后降”的拐点。核心破局：拐点左侧为动力学控制（未达平衡，升温速率加快），右侧为热力学控制（已达平衡，放热反应升温逆向移动）。' },
+          { year: '2021 全国乙卷 化学第28题', tag: '恒容/恒压投料等效平衡', content: '比较不同投料比或恒压充惰性气体对平衡移动的影响。核心破局：看清反应前后气体分子数变化 Δn，恒压充惰气等价于减压。' }
+        ],
+        topMocks: [
+          { source: '2025 江西名校高二上期末联考', title: 'CO₂加氢制甲醇双反应体系的 Kp 与投料比优化', hint: '设主反应转化 x、副反应转化 y，利用 C/H/O 原子守恒直接写出各组分平衡物质的量，避开繁琐的中间变量。' },
+          { source: '2024 衡水/九师联盟 化学压轴', title: 'ln K 与 1/T 范特霍夫图像斜率判断 ΔH', hint: '由 ln K = -ΔH/(RT) + ΔS/R 可知：斜率为正代表放热（ΔH < 0），斜率为负代表吸热（ΔH > 0）。' }
+        ],
+        bridge: {
+          strongBase: '清北强基化学与化生类笔试直接衔接【吉布斯自由能 ΔG = ΔH - TΔS】【范特霍夫方程】【阿伦尼乌斯公式 k = A·e^(-Ea/RT)】定量推导。',
+          olympiad: '化学竞赛初赛（CChO）深入考查【热力学循环】【多步反应稳态近似法】与【化学势】。',
+          action: '所有多重平衡大题强制用“原子守恒 + 独立反应进度 ξ₁, ξ₂”列式，算完总物质的量 n_总 再统一写分压，把计算准确率拉到 98% 以上。'
+        },
+        extension: '深度思考：为什么催化剂能同时同等倍数增大 k正 与 k逆，却绝不改变平衡常数 K = k正/k逆？结合过渡态理论（活化能降低相同数值 ΔEa）解释。'
+      }
+    };
+
+    const INITIAL_MISTAKES = [
+      {
+        id: 'm_math_conic_01',
+        subject: '数学',
+        module: '圆锥曲线与解析几何',
+        title: '椭圆过定点直线与非对称韦达化简崩盘（选必一压轴）',
+        difficulty: 5,
+        status: 'red',
+        rootCause: '算理/计算崩盘',
+        createdAt: '2026-11-24',
+        inPaper: true,
+        imageData: '',
+        question: '已知椭圆 C：x²/4 + y²/3 = 1 的右顶点为 A(2, 0)，过点 P(1, 0) 的直线 l 与椭圆交于 M(x₁, y₁)、N(x₂, y₂) 两点（均异于点 A）。若直线 AM 与 AN 分别交直线 x = 4 于点 Q、R，证明：以线段 QR 为直径的圆恒过 x 轴上的两个定点，并求出这两个定点的坐标。',
+        wrongAttempt: '联立直线 x = my + 1 与椭圆后写出韦达定理 y₁ + y₂、y₁y₂，但在计算 y_Q · y_R = [2y₁/(x₁-2)] · [2y₂/(x₂-2)] 时，将分母强行展开成 (my₁-1)(my₂-1) 后符号抄错，且未发现对称结构导致最后化简不出常数，耗时 22 分钟被迫放弃。',
+        correctSolution: '① 设直线 l：x = my + 1，与 3x² + 4y² = 12 联立得 (3m² + 4)y² + 6my - 9 = 0，故 y₁ + y₂ = -6m/(3m²+4)，y₁y₂ = -9/(3m²+4)；\n② 由相似得 y_Q = 2y₁/(x₁ - 2) = 2y₁/(my₁ - 1)，同理 y_R = 2y₂/(my₂ - 1)；\n③ 计算 y_Q · y_R = 4y₁y₂ / [m²y₁y₂ - m(y₁ + y₂) + 1] = -36 / [-9m² + 6m² + 3m² + 4] = -9（m² 项精准抵消！）；\n④ 设 x 轴定点 T(t, 0)，则 (4 - t)² + y_Q·y_R = 0 ⇒ (4 - t)² = 9 ⇒ t = 1 或 t = 7，故恒过定点 (1, 0) 与 (7, 0)。',
+        autopsy: '【深度错因诊断】：这道题根本不是“难题”，而是清北考生必须 8 分钟全对的标准算理题。你暴露了两个致命伤：① 看到分母含 x₁-2 没有第一时间用直线方程统一消元为 y₁，导致 x、y 混算爆炸；② 缺乏“先用特殊位置（如 l 垂直 x 轴）30秒猜出 y_Q·y_R = -9 及定点 (1,0),(7,0)”的先验检验意识，算错符号完全浑然不知！',
+        checklist: [
+          { text: '已独立用“特殊位置（垂直x轴）”在30秒内口算出定点 (1,0) 与 (7,0)', done: false },
+          { text: '已脱稿盲写全过程且控制在 8 分钟内零涂改算对 -9', done: false },
+          { text: '已改用“平移坐标系齐次化”完成二解对比', done: false }
+        ],
+        ...MODULE_TEMPLATES['圆锥曲线与解析几何']
+      },
+      {
+        id: 'm_math_seq_02',
+        subject: '数学',
+        module: '数列与新定义压轴',
+        title: '高阶递推数列放缩失控与新定义构造无从下手',
+        difficulty: 5,
+        status: 'red',
+        rootCause: '压轴思维断层',
+        createdAt: '2026-11-25',
+        inPaper: true,
+        imageData: '',
+        question: '已知数列 {aₙ} 满足 a₁ = 1，aₙ₊₁ = aₙ + 1/aₙ (n ∈ N*)。(1) 证明：aₙ ≥ √(2n - 1)；(2) 证明：对于任意正整数 n ≥ 2，有 Σ(k=1 to n) (1 / aₖ²) < 1 + (1/2)ln(2n - 1)（或证明 aₙ < √(2n + ln n)）。',
+        wrongAttempt: '第一问想直接求 {aₙ} 通项公式，卡了10分钟求不出来；第二问尝试暴力裂项 1/aₖ² ≤ 1/(2k-1)，但发散/放缩过松无法证出上界。',
+        correctSolution: '① 看到 aₙ₊₁ = aₙ + 1/aₙ 必须立刻平方！得 aₙ₊₁² = aₙ² + 2 + 1/aₙ² > aₙ² + 2；\n② 累加法即得 aₙ² > a₁² + 2(n - 1) = 2n - 1，故 aₙ > √(2n - 1)（n ≥ 2 时严格大于）；\n③ 第二问利用第一问结论：1/aₖ² < 1/(2k - 1)（k ≥ 2），再结合经典对数切线放缩 1/(2k - 1) < (1/2)ln[(2k + 1)/(2k - 1)]？注意更紧的积分/对数放缩：2/(2k-1) > ln((2k+1)/(2k-1)) 方向反了！应采用 1/(2k - 1) < (1/2)ln[(2k - 1)/(2k - 3)]（k ≥ 2），累加裂项即得 1 + (1/2)ln(2n - 1)！',
+        autopsy: '【深度错因诊断】：① 典型的“通项依赖症”——冲清北的人必须明白，高考19题和强基压轴90%的递推数列根本没有初等通项公式，考的就是【不动通项直接用递推关系构造单调/累加不等式】；② 对数放缩方向正负记混（把 2/(2k-1) 与 ln[(2k+1)/(2k-1)] 大小搞反），必须靠飘带函数 f(x)=ln x - 2(x-1)/(x+1) 当场验证！',
+        checklist: [
+          { text: '能不靠求通项，30秒内想到“两边平方构造累加”', done: false },
+          { text: '已独立默写并证明飘带函数核心不等式（决定放缩方向）', done: false },
+          { text: '已完成2024新课标Ⅰ卷第19题前两问独立限时训练', done: false }
+        ],
+        ...MODULE_TEMPLATES['数列与新定义压轴']
+      },
+      {
+        id: 'm_phy_em_03',
+        subject: '物理',
+        module: '带电粒子在电磁场中运动',
+        title: '速度空间(vx-vy)图像误读为轨迹图 + 复合场临界漏解',
+        difficulty: 5,
+        status: 'red',
+        rootCause: '审题/隐含条件漏读',
+        createdAt: '2026-11-26',
+        inPaper: true,
+        imageData: '',
+        question: '一质量为 m、电荷量为 q 的带正电粒子依次经过匀强电场 E 与匀强磁场 B（不计重力）。已知其速度分量随时间演化的 vx-vy 相图由两段直线与一段圆弧闭合而成，且任意相等时间内速度矢量端点在图上扫过的弧长均相等。求电场强度 E 与磁感应强度 B 的比值，并分析粒子最终是否回到初始空间坐标。',
+        wrongAttempt: '把闭合的 vx-vy 图像直接当成空间运动轨迹，误以为粒子回到了原点，且完全没有用到“相等时间扫过弧长相等”这个条件，第三问直接零分。',
+        correctSolution: '① 致命纠偏：vx-vy 图的弧长微元 ds_v = √(dvx² + dvy²) = |a|dt，因此“相等时间内弧长相等”的物理本质是——粒子在电场和磁场中的【加速度大小全程恒定】！\n② 电场中加速度 a_E = qE/m，磁场中向心加速度 a_B = qvB/m，由 a_E = a_B 直接秒杀 E / B = v（进入磁场时的合速率）；\n③ 速度闭合只代表末速度矢量等于初速度矢量，不代表位移归零！需分阶段写出三段过程的 Δx、Δy 叠加判断空间位置。',
+        autopsy: '【深度错因诊断】：高二学电磁场最怕“看图凭感觉”。记住高考物理铁律：压轴题里绝不会给一个废条件！你做完前两问发现“相等时间弧长相等”没用上，居然继续往下蒙，这是考场审题中需要重点警惕的条件漏用习惯。这是2024新课标物理压轴的真实选拔维度——考查用微元定义（a = dv/dt）跨图像迁移的能力。',
+        checklist: [
+          { text: '已彻底分清“速度空间相图”与“真实空间轨迹图”的区别', done: true },
+          { text: '能独立用微元法证明速度图弧长速率等于加速度大小', done: false },
+          { text: '已独立完成“正交电磁场配速法”求解摆线最高点速度', done: false }
+        ],
+        ...MODULE_TEMPLATES['带电粒子在电磁场中运动']
+      },
+      {
+        id: 'm_phy_elec_04',
+        subject: '物理',
+        module: '静电场与恒定电流',
+        title: '静电场复合场等效最高点漏判 + φ-x 图像斜率符号错',
+        difficulty: 4,
+        status: 'yellow',
+        rootCause: '概念/模型漏洞',
+        createdAt: '2026-11-22',
+        inPaper: false,
+        imageData: '',
+        question: '在竖直平面内存在水平向右的匀强电场 E，一长为 L 的绝缘细绳系着质量为 m、带正电 q 的小球（已知 qE = mg）。欲使小球在竖直平面内做完整的圆周运动，求在最低点给小球的最小初速度 v₀，以及细绳拉力的最大值与最小值之差。',
+        wrongAttempt: '错误地把几何最高点当成速度最小点，列出 mv_top²/L = mg，完全忽略水平电场力做功，导致最小初速度算小，且张力差直接套用 6mg 错了。',
+        correctSolution: '① 合成等效重力：F_合 = √((mg)² + (qE)²) = √2 mg，方向右下方 45°，故等效重力加速度 g\' = √2 g；\n② 等效最高点在左上方 45° 处，该处最小速度满足 v_min = √(g\'L) = √(√2 gL)；\n③ 从几何最低点到等效最高点用动能定理：-mgL(1 + cos45°) - qEL·sin45° = (1/2)mv_min² - (1/2)mv₀² ⇒ v₀ = √((2 + 3√2)gL)；\n④ 绳子最大与最小张力差恒为 ΔT = 6mg\' = 6√2 mg。',
+        autopsy: '【深度错因诊断】：江西自主命题物理非常喜欢在力学圆周里套一层静电场考“等效思维”。你背了 6mg 却不知道它来自能量守恒+向心力方程的消元，一旦叠加静电场便容易出现迁移障碍。所有二级结论必须自己推导三遍才能用！',
+        checklist: [
+          { text: '已能5秒内画出任意重力+电场复合场的等效最高/最低点', done: true },
+          { text: '已独立从能量守恒推导出 ΔT = 6mg\' 而非死记硬背', done: true },
+          { text: '已补刷 2 道 φ-x 图像与带电粒子轨迹综合题', done: false }
+        ],
+        ...MODULE_TEMPLATES['静电场与恒定电流']
+      },
+      {
+        id: 'm_math_geo_05',
+        subject: '数学',
+        module: '空间向量与立体几何',
+        title: '立体几何动态截面与建系法向量计算符号失误',
+        difficulty: 4,
+        status: 'yellow',
+        rootCause: '算理/计算崩盘',
+        createdAt: '2026-11-20',
+        inPaper: false,
+        imageData: '',
+        question: '在正方体 ABCD-A₁B₁C₁D₁ 中，棱长为 2，E、F 分别为棱 AB、BC 的中点，P 为棱 DD₁ 上的动点。(1) 当 P 为 DD₁ 中点时，求过 E、F、P 三点的平面截正方体所得截面的周长与面积；(2) 求平面 EFP 与平面 ABCD 所成二面角余弦值的取值范围。',
+        wrongAttempt: '第一问误以为截面是三角形 EFP 或四边形，漏掉了与棱 AA₁、CC₁ 的交点（实际是正五边形/五边形）；第二问建系后求法向量 n 算错一个负号，导致二面角余弦值全错。',
+        correctSolution: '① 截面作法：延长 EF 分别交 DA、DC 延长线于 M、N，连接 PM 交 AA₁ 于 G，连接 PN 交 CC₁ 于 H，五边形 EFGPH 即为完整截面！由相似比精准算出 AG = CH = 2/3；\n② 第二问：以 D 为原点建系，E(2,1,0)、F(1,2,0)、P(0,0,t) (t∈[0,2])，向量 EF=(-1,1,0)、EP=(-2,-1,t)，叉乘得法向量 n = (t, t, 3)（立刻验算 n·EF = 0, n·EP = -2t-t+3t = 0，100%正确！）；\n③ 平面 ABCD 法向量 m = (0,0,1)，故 cosθ = 3 / √(2t² + 9) ∈ [3/√17, 1]。',
+        autopsy: '【深度错因诊断】：高二上选必一立体几何在高考里是“15分必须满分”的送分基石，清北考生在这道题上丢1分都是事故！两个整改：① 画截面必须用“延线找交点+平行传递”；② 求完法向量不代回原两个向量做点积验0，等于把15分交给运气。',
+        checklist: [
+          { text: '已掌握正方体三点截面的“延长交线法”', done: true },
+          { text: '已养成法向量算完后 5 秒点乘验 0 的强制习惯', done: true },
+          { text: '已用三余弦/射影面积法验证第二问结果', done: false }
+        ],
+        ...MODULE_TEMPLATES['空间向量与立体几何']
+      },
+      {
+        id: 'm_chem_eq_06',
+        subject: '化学',
+        module: '化学反应速率与平衡',
+        title: '工业多重平衡分压常数 Kp 漏算副产物总物质的量',
+        difficulty: 4,
+        status: 'green',
+        rootCause: '审题/隐含条件漏读',
+        createdAt: '2026-11-18',
+        inPaper: false,
+        imageData: '',
+        question: '向恒压（总压 p₀）密闭容器中按 n(CO₂):n(H₂) = 1:3 投料（共 4 mol），发生主反应① CO₂(g)+3H₂(g)⇌CH₃OH(g)+H₂O(g) ΔH₁<0 和副反应② CO₂(g)+H₂(g)⇌CO(g)+H₂O(g) ΔH₂>0。达平衡时测得 CO₂ 转化率为 40%，CH₃OH 选择性为 50%，求副反应②的压强平衡常数 Kp₂（用数值表示）。',
+        wrongAttempt: '计算分压时忘记把主反应生成的水和副反应生成的水合并，且总物质的量 n_总 只减去了主反应气体减少量，漏掉了未反应完的 H₂ 计算错误。',
+        correctSolution: '① 设初始 CO₂ = 1 mol、H₂ = 3 mol；转化 CO₂ = 0.4 mol，其中主反应①消耗 0.2 mol，副反应②消耗 0.2 mol；\n② 平衡各组分（用原子守恒极速核对）：\n   n(CO₂)=0.6, n(CH₃OH)=0.2, n(CO)=0.2；\n   n(H₂O)=0.2+0.2=0.4；n(H₂)=3 - 3×0.2 - 0.2 = 2.2 mol；\n③ 总物质的量 n_总 = 0.6 + 0.2 + 0.2 + 0.4 + 2.2 = 3.6 mol（验证：反应①减少 2×0.2=0.4 mol，反应②Δn=0，4 - 0.4 = 3.6 mol，精准闭环！）；\n④ 副反应② Δn = 0，故 p₀ 与 n_总 全部消去！Kp₂ = [n(CO)·n(H₂O)] / [n(CO₂)·n(H₂)] = (0.2 × 0.4) / (0.6 × 2.2) = 2/33 ≈ 0.061。',
+        autopsy: '【深度错因诊断】：江西赋分化学想冲 95+，化工原理多重平衡的 Kp 必须零失误。你已经通过了3项核查进入绿灯，但切记保持每周至少练1道“原子守恒+双进度”热身，防止高三手生。',
+        checklist: [
+          { text: '已熟练使用 C/H/O 原子守恒反核各组分平衡量', done: true },
+          { text: '能秒辨 Δn=0 的反应可直接用物质的量之比代换分压比', done: true },
+          { text: '已独立攻克2024江西化学平衡大题 Kp 与拐点问', done: true }
+        ],
+        ...MODULE_TEMPLATES['化学反应速率与平衡']
+      }
+    ];
+
+    const DEFAULT_SCORES = {
+      chinese: 112,
+      math: 122,
+      english: 128,
+      physics: 82,
+      chemistry: 84,
+      elective: 86
+    };
+
+    const THU_PKU_TARGET = {
+      chinese: 126,
+      math: 140,
+      english: 141,
+      physics: 94,
+      chemistry: 92,
+      elective: 92
+    };
+
+    const SUBJECT_META = [
+      { key: 'chinese', name: '语文', max: 150, target: 126 },
+      { key: 'math', name: '数学', max: 150, target: 140 },
+      { key: 'english', name: '英语', max: 150, target: 141 },
+      { key: 'physics', name: '物理', max: 100, target: 94 },
+      { key: 'chemistry', name: '化学(赋分)', max: 100, target: 92 },
+      { key: 'elective', name: '生物/技术(赋分)', max: 100, target: 92 }
+    ];
+
+    // ==================== STATE MANAGEMENT ====================
+    let state = {
+      activeView: 'vault',
+      selectedMistakeId: INITIAL_MISTAKES[0].id,
+      mistakes: JSON.parse(JSON.stringify(INITIAL_MISTAKES)),
+      scores: { ...DEFAULT_SCORES },
+      filters: { search: '', subject: 'all', status: 'all', cause: 'all' },
+      paperConfig: {
+        title: '2028届江西物理类 · 清北定向错题清零强化训练卷',
+        timeMinutes: 60,
+        spaceMode: 'standard',
+        incGaokao: true,
+        incMock: true,
+        incBridge: true,
+        incAnswers: true
+      },
+      pendingDeleteId: null,
+      uploadedImageBase64: '',
+      timerInterval: null,
+      timerSeconds: 0,
+      timerRunning: false
+    };
+
+    let radarChartInstance = null;
+    let tierChartInstance = null;
+
+    function loadState() {
+      // Check if embedded snapshot exists (for desktop downloaded HTML)
+      if (window.__EMBEDDED_MISTAKE_OS_STATE__) {
+        try {
+          const snap = window.__EMBEDDED_MISTAKE_OS_STATE__;
+          if (Array.isArray(snap.mistakes) && snap.mistakes.length > 0) state.mistakes = snap.mistakes;
+          if (snap.scores) state.scores = { ...DEFAULT_SCORES, ...snap.scores };
+          if (snap.paperConfig) state.paperConfig = { ...state.paperConfig, ...snap.paperConfig };
+          state.selectedMistakeId = state.mistakes[0]?.id || null;
+          return;
+        } catch (e) {}
+      }
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed.mistakes) && parsed.mistakes.length > 0) state.mistakes = parsed.mistakes;
+          if (parsed.scores) state.scores = { ...DEFAULT_SCORES, ...parsed.scores };
+          if (parsed.paperConfig) state.paperConfig = { ...state.paperConfig, ...parsed.paperConfig };
+          state.selectedMistakeId = state.mistakes[0]?.id || null;
+        }
+      } catch (e) {
+        // Fallback cleanly to in-memory state if localStorage is blocked
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mistakes: state.mistakes,
+          scores: state.scores,
+          paperConfig: state.paperConfig
+        }));
+      } catch (e) {}
+    }
+
+    // ==================== UTILITIES ====================
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-msg');
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatMultiline(str) {
+      return escapeHtml(str).replace(/\n/g, '<br>');
+    }
+
+    function updateCountdown() {
+      const target = new Date('2028-06-07T09:00:00+08:00');
+      const now = new Date();
+      const diff = Math.max(0, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
+      const el = document.getElementById('countdown-days');
+      if (el) el.textContent = diff + ' 天';
+    }
+
+    function getStatusBadge(status) {
+      if (status === 'red') return '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">🔴 未掌握</span>';
+      if (status === 'yellow') return '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">🟡 易再错</span>';
+      return '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">🟢 永久掌握</span>';
+    }
+
+    function getStars(n) {
+      const count = Math.max(1, Math.min(5, Number(n) || 4));
+      return '★'.repeat(count) + '☆'.repeat(5 - count);
+    }
+
+    // ==================== NAVIGATION ====================
+    const VIEW_TITLES = {
+      vault: ['错题精研库 · 永久掌握工作台', '严师模式已开启'],
+      publish: ['直接发布新错题 · 智能配真题与强基桥接', '支持原图上传'],
+      paper: ['自定义错题强化卷工坊 · A4 打印 / PDF 导出', '含分离解析卷'],
+      gap: ['江西2028物理类 · 清北差距诊断仪与严师方案', '官方位次基准'],
+      desktop: ['桌面离线下载 · 数据备份与降维拓展雷达', '单文件永久运行']
+    };
+
+    function switchView(viewName) {
+      state.activeView = viewName;
+      ['vault', 'publish', 'paper', 'gap', 'desktop'].forEach(v => {
+        const sec = document.getElementById('view-' + v);
+        if (sec) sec.classList.toggle('hidden', v !== viewName);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === viewName;
+        btn.className = active
+          ? 'nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors bg-[#C8613E] text-white shadow-sm'
+          : 'nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:bg-stone-900 hover:text-white transition-colors';
+      });
+      const [title, badge] = VIEW_TITLES[viewName] || ['清北错题 OS', ''];
+      document.getElementById('view-title').textContent = title;
+      document.getElementById('view-badge').textContent = badge;
+
+      // Close mobile sidebar
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-overlay').classList.add('hidden');
+
+      if (viewName === 'vault') renderVault();
+      if (viewName === 'paper') renderPaperStudio();
+      if (viewName === 'gap') renderGapAnalyzer();
+      lucide.createIcons();
+    }
+
+    // ==================== GLOBAL METRICS SYNC ====================
+    function syncGlobalCounts() {
+      const total = state.mistakes.length;
+      const red = state.mistakes.filter(m => m.status === 'red').length;
+      const yellow = state.mistakes.filter(m => m.status === 'yellow').length;
+      const green = state.mistakes.filter(m => m.status === 'green').length;
+      const inPaper = state.mistakes.filter(m => m.inPaper).length;
+      const pct = total > 0 ? Math.round((green / total) * 100) : 0;
+
+      document.getElementById('kpi-total').textContent = total;
+      document.getElementById('kpi-red').textContent = red;
+      document.getElementById('kpi-yellow').textContent = yellow;
+      document.getElementById('kpi-green').textContent = green;
+      document.getElementById('nav-count-vault').textContent = total;
+      document.getElementById('nav-count-paper').textContent = inPaper;
+      document.getElementById('sidebar-mastery-pct').textContent = pct + '%';
+      document.getElementById('sidebar-mastery-bar').style.width = pct + '%';
+    }
+
+    // ==================== VIEW 1: VAULT RENDER ====================
+    function getFilteredMistakes() {
+      const q = state.filters.search.trim().toLowerCase();
+      return state.mistakes.filter(m => {
+        if (state.filters.subject !== 'all' && m.subject !== state.filters.subject) return false;
+        if (state.filters.status !== 'all' && m.status !== state.filters.status) return false;
+        if (state.filters.cause !== 'all' && m.rootCause !== state.filters.cause) return false;
+        if (q) {
+          const hay = (m.title + ' ' + m.module + ' ' + m.question + ' ' + m.autopsy + ' ' + (m.bridge?.strongBase || '')).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderVault() {
+      syncGlobalCounts();
+      const filtered = getFilteredMistakes();
+      const listEl = document.getElementById('mistake-list-container');
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+            <div class="text-slate-400 text-sm font-medium">没有符合当前筛选条件的错题</div>
+            <button id="btn-clear-filters" class="text-xs text-indigo-600 font-bold hover:underline">重置全部筛选</button>
+          </div>`;
+        const resetBtn = document.getElementById('btn-clear-filters');
+        if (resetBtn) resetBtn.addEventListener('click', () => {
+          state.filters = { search: '', subject: 'all', status: 'all', cause: 'all' };
+          document.getElementById('filter-search').value = '';
+          document.getElementById('filter-subject').value = 'all';
+          document.getElementById('filter-status').value = 'all';
+          document.getElementById('filter-cause').value = 'all';
+          renderVault();
+        });
+        document.getElementById('mistake-detail-container').innerHTML = `<div class="p-12 text-center text-sm text-slate-400">请在左侧选择或发布一道错题进行深度解剖。</div>`;
+        return;
+      }
+
+      if (!filtered.some(m => m.id === state.selectedMistakeId)) {
+        state.selectedMistakeId = filtered[0].id;
+      }
+
+      listEl.innerHTML = filtered.map(m => {
+        const isSel = m.id === state.selectedMistakeId;
+        return `
+          <div data-select-id="${m.id}" class="mistake-card cursor-pointer rounded-2xl border p-4 transition-all ${isSel ? 'bg-indigo-50/60 border-indigo-500 ring-2 ring-indigo-500/15 shadow-sm' : 'bg-white border-slate-200 hover:border-slate-300'}">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-bold">${escapeHtml(m.subject)}</span>
+                <span class="text-[11px] font-semibold text-indigo-700 truncate max-w-[130px]">${escapeHtml(m.module)}</span>
+              </div>
+              ${getStatusBadge(m.status)}
+            </div>
+            <h4 class="font-bold text-sm text-slate-900 leading-snug line-clamp-2">${escapeHtml(m.title)}</h4>
+            <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-500">
+              <span class="text-amber-500 font-semibold">${getStars(m.difficulty)}</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">${escapeHtml(m.rootCause)}</span>
+            </div>
+            <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
+              <span class="text-slate-400">附 ${m.gaokao10y.length} 真题 · ${m.topMocks.length} 模考</span>
+              <span class="${m.inPaper ? 'text-indigo-600 font-bold' : 'text-slate-400'}">${m.inPaper ? '✓ 已入强化卷' : '未入卷'}</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      listEl.querySelectorAll('.mistake-card').forEach(card => {
+        card.addEventListener('click', () => {
+          stopBlindTimer();
+          state.selectedMistakeId = card.dataset.selectId;
+          renderVault();
+        });
+      });
+
+      const current = state.mistakes.find(m => m.id === state.selectedMistakeId);
+      renderMistakeDetail(current);
+      lucide.createIcons();
+    }
+
+    function renderMistakeDetail(m) {
+      const container = document.getElementById('mistake-detail-container');
+      if (!m) {
+        container.innerHTML = '<div class="p-10 text-center text-slate-400 text-sm">未选中错题</div>';
+        return;
+      }
+
+      const checkedCount = m.checklist.filter(c => c.done).length;
+      const mins = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
+      const secs = String(state.timerSeconds % 60).padStart(2, '0');
+
+      container.innerHTML = `
+        <!-- Detail Header -->
+        <div class="p-5 lg:p-6 border-b border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-xs font-bold">${escapeHtml(m.subject)}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-bold">${escapeHtml(m.module)}</span>
+              <span class="text-xs font-bold text-amber-500">${getStars(m.difficulty)}</span>
+              <span class="text-xs text-slate-400">收录于 ${escapeHtml(m.createdAt)}</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 leading-snug">${escapeHtml(m.title)}</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="detail-toggle-paper" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors flex items-center gap-1.5 ${m.inPaper ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}">
+              <i data-lucide="${m.inPaper ? 'check-square' : 'plus-square'}" class="w-3.5 h-3.5"></i>${m.inPaper ? '已在强化卷' : '加入强化卷'}
+            </button>
+            <button id="detail-delete-btn" class="p-1.5 rounded-xl border border-slate-200 bg-white text-slate-400 hover:text-rose-600 hover:border-rose-200 transition-colors" title="删除错题">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Status & Blind-Write Timer Strip -->
+        <div class="px-5 lg:px-6 py-3 bg-white border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-bold text-slate-500 mr-1">掌握评级：</span>
+            <button data-set-status="red" class="status-switch px-2.5 py-1 rounded-lg text-xs font-bold border ${m.status === 'red' ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-rose-50'}">🔴 红灯未掌握</button>
+            <button data-set-status="yellow" class="status-switch px-2.5 py-1 rounded-lg text-xs font-bold border ${m.status === 'yellow' ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-slate-600 border-slate-200 hover:bg-amber-50'}">🟡 黄灯易错</button>
+            <button data-set-status="green" class="status-switch px-2.5 py-1 rounded-lg text-xs font-bold border ${m.status === 'green' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-emerald-50'}">🟢 永久掌握</button>
+          </div>
+          <div class="flex items-center gap-2 bg-slate-100 px-3 py-1 rounded-xl">
+            <i data-lucide="timer" class="w-3.5 h-3.5 text-indigo-600"></i>
+            <span id="blind-timer-display" class="font-mono text-xs font-bold text-slate-800">${mins}:${secs}</span>
+            <button id="blind-timer-btn" class="text-xs font-bold text-indigo-600 hover:underline">${state.timerRunning ? '暂停' : '限时盲写'}</button>
+            <button id="blind-timer-reset" class="text-[11px] text-slate-400 hover:text-slate-700">清零</button>
+          </div>
+        </div>
+
+        <div class="p-5 lg:p-6 space-y-6">
+          <!-- Layer 1: Question & Wrong vs Correct -->
+          <div class="space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">01 · 原题再现与错解对比</div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 leading-relaxed font-medium">
+              ${formatMultiline(m.question)}
+              ${m.imageData ? `<div class="mt-3"><img src="${m.imageData}" alt="错题原图" class="max-h-64 rounded-lg border border-slate-200 object-contain" /></div>` : ''}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200/80 space-y-1.5">
+                <div class="text-xs font-bold text-rose-700 flex items-center gap-1.5"><i data-lucide="x-circle" class="w-3.5 h-3.5"></i>我的考场错解 / 卡壳点</div>
+                <p class="text-xs text-slate-700 leading-relaxed">${formatMultiline(m.wrongAttempt)}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/80 space-y-1.5">
+                <div class="text-xs font-bold text-emerald-700 flex items-center gap-1.5"><i data-lucide="check-circle" class="w-3.5 h-3.5"></i>标准破局与规范正解</div>
+                <p class="text-xs text-slate-800 leading-relaxed">${formatMultiline(m.correctSolution)}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layer 2: Strict Autopsy & Permanent Mastery Checklist -->
+          <div class="p-4 rounded-2xl bg-slate-900 text-slate-100 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-amber-400 flex items-center gap-1.5"><i data-lucide="microscope" class="w-4 h-4"></i>02 · 深度错因诊断报告（${escapeHtml(m.rootCause)}）</span>
+              <span class="text-[11px] text-slate-400">永久掌握检核：${checkedCount}/${m.checklist.length}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${formatMultiline(m.autopsy)}</p>
+            <div class="pt-2 border-t border-slate-800 space-y-2">
+              <div class="text-[11px] font-bold text-slate-400">必须全部独立打钩通过，才允许点亮「永久掌握」绿灯：</div>
+              ${m.checklist.map((item, idx) => `
+                <label class="flex items-start gap-2.5 text-xs cursor-pointer group">
+                  <input type="checkbox" data-check-idx="${idx}" ${item.done ? 'checked' : ''} class="mastery-check mt-0.5 w-4 h-4 rounded text-emerald-500 bg-slate-800 border-slate-600 focus:ring-emerald-500" />
+                  <span class="${item.done ? 'line-through text-slate-400' : 'text-slate-100 group-hover:text-white'}">${escapeHtml(item.text)}</span>
+                </label>`).join('')}
+            </div>
+          </div>
+
+          <!-- Layer 3: Past 10 Years Gaokao Real Problems -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 flex items-center gap-1.5">
+                <i data-lucide="book-open-check" class="w-4 h-4"></i>03 · 近10年高考真题同源强化库（2016–2025）
+              </div>
+              <span class="text-[11px] text-slate-500">刷透母题，永不再错</span>
+            </div>
+            <div class="space-y-2.5">
+              ${m.gaokao10y.map((g, idx) => `
+                <div class="p-3.5 rounded-xl border border-indigo-100 bg-indigo-50/30 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-indigo-900">${idx + 1}. ${escapeHtml(g.year)}</span>
+                    <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 text-[10px] font-bold">${escapeHtml(g.tag)}</span>
+                  </div>
+                  <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(g.content)}</p>
+                </div>`).join('')}
+            </div>
+          </div>
+
+          <!-- Layer 4: Top Mock Exams -->
+          <div class="space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-700 flex items-center gap-1.5">
+              <i data-lucide="award" class="w-4 h-4"></i>04 · 顶尖名校优势模考压轴变式（T8 / 江西协作体 / 广州一模）
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${m.topMocks.map(mk => `
+                <div class="p-3.5 rounded-xl border border-sky-200/80 bg-sky-50/40 space-y-1.5">
+                  <div class="text-[11px] font-bold text-sky-800">${escapeHtml(mk.source)}</div>
+                  <div class="text-xs font-extrabold text-slate-900">${escapeHtml(mk.title)}</div>
+                  <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(mk.hint)}</p>
+                </div>`).join('')}
+            </div>
+          </div>
+
+          <!-- Layer 5 & 6: Olympiad / Strong Base Bridge & Deep Extension -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl border border-violet-200 bg-violet-50/50 space-y-2.5">
+              <div class="text-xs font-extrabold text-violet-800 flex items-center gap-1.5">
+                <i data-lucide="git-branch" class="w-4 h-4"></i>05 · 竞赛与清北强基计划桥接
+              </div>
+              <div class="text-xs text-slate-700 leading-relaxed"><strong class="text-violet-900">清北强基（校测15%）：</strong>${escapeHtml(m.bridge.strongBase)}</div>
+              <div class="text-xs text-slate-700 leading-relaxed"><strong class="text-violet-900">学科竞赛升维：</strong>${escapeHtml(m.bridge.olympiad)}</div>
+              <div class="p-2.5 rounded-xl bg-white/80 border border-violet-200 text-xs font-semibold text-violet-900">
+                ⚡ 严师执行指令：${escapeHtml(m.bridge.action)}
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-amber-200 bg-amber-50/50 space-y-2.5">
+              <div class="text-xs font-extrabold text-amber-800 flex items-center gap-1.5">
+                <i data-lucide="brain-circuit" class="w-4 h-4"></i>06 · 高阶思维深度拓展
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(m.extension)}</p>
+              <div class="pt-2 border-t border-amber-200/60 text-[11px] text-amber-900 font-medium">
+                艾宾浩斯强制复盘节点：收录后 第1天 · 第3天 · 第7天 · 第15天 · 月考前夜，每次重做必须重新计时。
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Bind detail events
+      document.getElementById('detail-toggle-paper').addEventListener('click', () => {
+        m.inPaper = !m.inPaper;
+        saveState();
+        renderVault();
+        showToast(m.inPaper ? '已加入【强化训练卷】队列' : '已移出强化训练卷');
+      });
+
+      document.getElementById('detail-delete-btn').addEventListener('click', () => {
+        state.pendingDeleteId = m.id;
+        document.getElementById('confirm-modal').classList.remove('hidden');
+      });
+
+      container.querySelectorAll('.status-switch').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetStatus = btn.dataset.setStatus;
+          if (targetStatus === 'green' && m.checklist.some(c => !c.done)) {
+            showToast('严师提醒：还有永久掌握检核项未勾选，请务必先盲写过关！');
+          }
+          m.status = targetStatus;
+          saveState();
+          renderVault();
+        });
+      });
+
+      container.querySelectorAll('.mastery-check').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const idx = Number(chk.dataset.checkIdx);
+          m.checklist[idx].done = chk.checked;
+          if (m.checklist.every(c => c.done)) {
+            m.status = 'green';
+            showToast('全部3项盲写检核通过！已自动升级为「绿灯永久掌握」');
+          }
+          saveState();
+          renderVault();
+        });
+      });
+
+      document.getElementById('blind-timer-btn').addEventListener('click', () => {
+        if (state.timerRunning) {
+          stopBlindTimer();
+        } else {
+          state.timerRunning = true;
+          clearInterval(state.timerInterval);
+          state.timerInterval = setInterval(() => {
+            state.timerSeconds++;
+            const disp = document.getElementById('blind-timer-display');
+            if (disp) {
+              const mm = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
+              const ss = String(state.timerSeconds % 60).padStart(2, '0');
+              disp.textContent = `${mm}:${ss}`;
+            }
+          }, 1000);
+        }
+        const b = document.getElementById('blind-timer-btn');
+        if (b) b.textContent = state.timerRunning ? '暂停' : '限时盲写';
+      });
+
+      document.getElementById('blind-timer-reset').addEventListener('click', () => {
+        stopBlindTimer();
+        state.timerSeconds = 0;
+        const disp = document.getElementById('blind-timer-display');
+        if (disp) disp.textContent = '00:00';
+      });
+    }
+
+    function stopBlindTimer() {
+      state.timerRunning = false;
+      clearInterval(state.timerInterval);
+      state.timerInterval = null;
+    }
+
+    // ==================== VIEW 2: PUBLISH NEW MISTAKE ====================
+    function setupPublishView() {
+      const imgInput = document.getElementById('pub-image');
+      const imgPreviewWrap = document.getElementById('pub-img-preview-wrap');
+      const imgPreview = document.getElementById('pub-img-preview');
+      const clearImgBtn = document.getElementById('pub-clear-img');
+
+      imgInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          state.uploadedImageBase64 = ev.target.result;
+          imgPreview.src = state.uploadedImageBase64;
+          imgPreviewWrap.classList.remove('hidden');
+          clearImgBtn.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      clearImgBtn.addEventListener('click', () => {
+        state.uploadedImageBase64 = '';
+        imgInput.value = '';
+        imgPreviewWrap.classList.add('hidden');
+        clearImgBtn.classList.add('hidden');
+      });
+
+      document.getElementById('btn-fill-demo-mistake').addEventListener('click', () => {
+        document.getElementById('pub-subject').value = '数学';
+        document.getElementById('pub-module').value = '圆锥曲线与解析几何';
+        document.getElementById('pub-cause').value = '压轴思维断层';
+        document.getElementById('pub-difficulty').value = '5';
+        document.getElementById('pub-title').value = '双曲线过焦点弦与渐近线交点面积最值（高二上月考压轴）';
+        document.getElementById('pub-question').value = '已知双曲线 x²/a² - y²/b² = 1 的右焦点为 F，过 F 作斜率为 k 的直线交双曲线右支于 A、B 两点，且交两条渐近线于 M、N 两点。证明 |AM| = |BN|，并求 △OMN 面积的最小值。';
+        document.getElementById('pub-wrong').value = '硬联立双曲线与渐近线算出4个横坐标，表达式太长算错符号，不知道可以直接比较中点横坐标相等。';
+        document.getElementById('pub-solution').value = '证明 |AM|=|BN| 等价于证明线段 AB 与 MN 共中点！分别联立直线与双曲线、直线与渐近线 (x²/a² - y²/b² = 0)，由于两方程仅常数项不同，二次项与一次项系数完全一致，由韦达定理立得 x_A + x_B = x_M + x_N，秒证共中点！';
+        showToast('已填入典型高二上双曲线压轴例题，可直接点击发布');
+      });
+
+      document.getElementById('publish-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const subject = document.getElementById('pub-subject').value;
+        const mod = document.getElementById('pub-module').value;
+        const cause = document.getElementById('pub-cause').value;
+        const difficulty = Number(document.getElementById('pub-difficulty').value);
+        const title = document.getElementById('pub-title').value.trim();
+        const question = document.getElementById('pub-question').value.trim();
+        const wrongAttempt = document.getElementById('pub-wrong').value.trim();
+        const correctSolution = document.getElementById('pub-solution').value.trim();
+        const autoPaper = document.getElementById('pub-auto-paper').checked;
+
+        const tpl = MODULE_TEMPLATES[mod] || MODULE_TEMPLATES['圆锥曲线与解析几何'];
+        const autopsyMap = {
+          '算理/计算崩盘': `【深度错因诊断】：你在「${mod}」上栽在算理失控。清北理科竞争到最后，拼的不是“听懂了”，而是高强度草稿演算的绝对稳定性。下次做同类题，强制每3行做一次量纲/特殊值检验！`,
+          '压轴思维断层': `【深度错因诊断】：你在「${mod}」缺乏高阶破局视角。面对新课标Ⅰ卷与江西自主压轴题，仅靠常规套路往往难以破局，必须结合下方强基桥接工具建立“先猜结论再严格证”的降维能力。`,
+          '概念/模型漏洞': `【深度错因诊断】：基础模型都没吃透就去刷压轴，是在流沙上盖高楼！立刻回归教材定义与二级结论的原始推导，把适用边界写成红字贴在草稿本首页。`,
+          '审题/隐含条件漏读': `【深度错因诊断】：压轴题没有一个废字！把题干所有隐含边界（定义域、临界方向、守恒条件）逐条划出编号，做完检查是否全部用完。`
+        };
+
+        const today = new Date().toISOString().slice(0, 10);
+        const newMistake = {
+          id: 'm_user_' + Date.now(),
+          subject,
+          module: mod,
+          title,
+          difficulty,
+          status: 'red',
+          rootCause: cause,
+          createdAt: today,
+          inPaper: autoPaper,
+          imageData: state.uploadedImageBase64 || '',
+          question,
+          wrongAttempt,
+          correctSolution,
+          autopsy: autopsyMap[cause] || autopsyMap['压轴思维断层'],
+          checklist: [
+            { text: '已独立脱稿重做原题且耗时控制在高考标准时间内', done: false },
+            { text: '已精刷下方至少 2 道近10年同源高考真题', done: false },
+            { text: '已整理该题向清北强基/竞赛延伸的核心二级工具', done: false }
+          ],
+          gaokao10y: JSON.parse(JSON.stringify(tpl.gaokao10y)),
+          topMocks: JSON.parse(JSON.stringify(tpl.topMocks)),
+          bridge: JSON.parse(JSON.stringify(tpl.bridge)),
+          extension: tpl.extension
+        };
+
+        state.mistakes.unshift(newMistake);
+        state.selectedMistakeId = newMistake.id;
+        state.uploadedImageBase64 = '';
+        document.getElementById('publish-form').reset();
+        imgPreviewWrap.classList.add('hidden');
+        clearImgBtn.classList.add('hidden');
+        saveState();
+        showToast('错题发布成功！已自动匹配近10年真题、名校模考与强基桥接');
+        switchView('vault');
+      });
+    }
+
+    // ==================== VIEW 3: CUSTOM DRILL & PDF STUDIO ====================
+    function buildWorksheetHtml(forStandaloneExport = false) {
+      const cfg = state.paperConfig;
+      const selected = state.mistakes.filter(m => m.inPaper);
+      if (selected.length === 0) {
+        return `<div class="py-20 text-center text-slate-400 text-sm">请先在左侧勾选至少 1 道错题加入强化训练卷。</div>`;
+      }
+
+      const spaceHeight = cfg.spaceMode === 'compact' ? 'h-16' : cfg.spaceMode === 'large' ? 'h-48' : 'h-28';
+      const today = new Date().toISOString().slice(0, 10);
+
+      let html = `
+        <div class="text-slate-900">
+          <!-- Exam Header -->
+          <div class="border-b-2 border-slate-900 pb-4 mb-6 text-center">
+            <div class="text-[11px] tracking-widest uppercase text-slate-500 font-bold mb-1">TSINGHUA / PKU TARGETED DRILL · 江西2028届物理类</div>
+            <h1 class="text-xl font-black text-slate-950">${escapeHtml(cfg.title)}</h1>
+            <div class="mt-2.5 flex flex-wrap justify-center gap-x-6 gap-y-1 text-xs text-slate-700 font-medium">
+              <span>日期：${today}</span>
+              <span>建议限时：<strong>${cfg.timeMinutes} 分钟</strong></span>
+              <span>核心错题：<strong>${selected.length} 组</strong></span>
+              <span>姓名：____________</span>
+              <span>自评得分：______</span>
+            </div>
+            <div class="mt-2 text-[11px] text-slate-600 bg-slate-100 inline-block px-3 py-1 rounded">
+              严师铁律：全程独立盲写，禁止中途翻看解析；每道大题必须写出关键条件转化与验算步骤。
+            </div>
+          </div>
+
+          <!-- Questions Body -->
+          <div class="space-y-6">
+      `;
+
+      selected.forEach((m, idx) => {
+        html += `
+          <div class="print-break-inside-avoid border border-slate-300 rounded-xl p-4">
+            <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-200">
+              <div class="font-bold text-sm text-slate-950">
+                第 ${idx + 1} 题 · [${escapeHtml(m.subject)} · ${escapeHtml(m.module)}] ${escapeHtml(m.title)}
+              </div>
+              <span class="text-[11px] font-bold text-slate-600 shrink-0">难度 ${getStars(m.difficulty)}</span>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-900 leading-relaxed">
+              <strong>【原错题再战】</strong>${formatMultiline(m.question)}
+            </div>
+            ${m.imageData ? `<div class="mt-2"><img src="${m.imageData}" alt="题目配图" class="max-h-44 object-contain border border-slate-200 rounded" /></div>` : ''}
+            <div class="${spaceHeight} border border-dashed border-slate-300 rounded-lg mt-3 p-2 text-[10px] text-slate-400">
+              独立盲写作答区（标明所用模型与验算点）：
+            </div>
+
+            ${cfg.incGaokao && m.gaokao10y.length ? `
+              <div class="mt-3 pt-2.5 border-t border-slate-200 text-xs space-y-1.5">
+                <div class="font-bold text-indigo-900">【近10年高考同源强化】</div>
+                ${m.gaokao10y.slice(0, 2).map(g => `
+                  <div class="pl-2 border-l-2 border-indigo-400 text-slate-800">
+                    <strong>${escapeHtml(g.year)}（${escapeHtml(g.tag)}）：</strong>${escapeHtml(g.content.split('核心破局：')[0])}
+                  </div>`).join('')}
+              </div>` : ''}
+
+            ${cfg.incMock && m.topMocks.length ? `
+              <div class="mt-2.5 pt-2 border-t border-slate-100 text-xs space-y-1">
+                <div class="font-bold text-sky-900">【优势模考压轴变式】</div>
+                <div class="pl-2 border-l-2 border-sky-400 text-slate-800">
+                  <strong>${escapeHtml(m.topMocks[0].source)} · ${escapeHtml(m.topMocks[0].title)}</strong>
+                </div>
+              </div>` : ''}
+
+            ${cfg.incBridge ? `
+              <div class="mt-2.5 pt-2 border-t border-slate-100 text-xs">
+                <div class="font-bold text-violet-900">【清北强基/竞赛思考延伸】</div>
+                <div class="text-slate-700 mt-0.5">${escapeHtml(m.extension)}</div>
+              </div>` : ''}
+          </div>`;
+      });
+
+      html += `</div>`;
+
+      // Separated Answer & Strict Analysis Sheet
+      if (cfg.incAnswers) {
+        html += `
+          <div class="print-page-break mt-10 pt-6 border-t-2 border-dashed border-slate-400">
+            <div class="text-center mb-5">
+              <h2 class="text-lg font-black text-slate-950">【独立附页】严师参考答案、错因复盘与强基破局解析</h2>
+              <p class="text-xs text-slate-500 mt-1">请务必先限时独立完成前页作答，再用红笔逐行对标下方破局点</p>
+            </div>
+            <div class="space-y-4">
+              ${selected.map((m, idx) => `
+                <div class="print-break-inside-avoid p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5">
+                  <div class="font-extrabold text-slate-900 text-sm">第 ${idx + 1} 题解析 · ${escapeHtml(m.title)}</div>
+                  <div class="text-emerald-900"><strong>标准正解：</strong>${formatMultiline(m.correctSolution)}</div>
+                  <div class="text-rose-900"><strong>严师防复错提醒：</strong>${escapeHtml(m.autopsy)}</div>
+                  ${cfg.incGaokao && m.gaokao10y.length ? `<div class="text-indigo-900"><strong>近10年真题破局：</strong>${m.gaokao10y.slice(0, 2).map(g => `${escapeHtml(g.year)} → ${escapeHtml(g.content.split('核心破局：')[1] || g.content)}`).join('；')}</div>` : ''}
+                  ${cfg.incBridge ? `<div class="text-violet-900"><strong>强基/竞赛工具：</strong>${escapeHtml(m.bridge.action)}</div>` : ''}
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      html += `</div>`;
+      return html;
+    }
+
+    function renderPaperStudio() {
+      syncGlobalCounts();
+      const selectedCount = state.mistakes.filter(m => m.inPaper).length;
+      document.getElementById('paper-selected-badge').textContent = `已选 ${selectedCount} 题`;
+
+      // Sync inputs
+      document.getElementById('paper-title-input').value = state.paperConfig.title;
+      document.getElementById('paper-time-input').value = state.paperConfig.timeMinutes;
+      document.getElementById('paper-space-input').value = state.paperConfig.spaceMode;
+      document.getElementById('opt-inc-gaokao').checked = state.paperConfig.incGaokao;
+      document.getElementById('opt-inc-mock').checked = state.paperConfig.incMock;
+      document.getElementById('opt-inc-bridge').checked = state.paperConfig.incBridge;
+      document.getElementById('opt-inc-answers').checked = state.paperConfig.incAnswers;
+
+      // Render manual checklist
+      const box = document.getElementById('paper-checklist-box');
+      box.innerHTML = state.mistakes.map(m => `
+        <label class="flex items-start gap-2 p-2 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs">
+          <input type="checkbox" data-paper-id="${m.id}" ${m.inPaper ? 'checked' : ''} class="paper-item-chk mt-0.5 w-3.5 h-3.5 rounded text-indigo-600" />
+          <div class="min-w-0 flex-1">
+            <div class="font-bold text-slate-800 truncate">[${escapeHtml(m.subject)}] ${escapeHtml(m.title)}</div>
+            <div class="text-[10px] text-slate-500">${escapeHtml(m.module)} · ${m.status === 'red' ? '红灯' : m.status === 'yellow' ? '黄灯' : '绿灯'}</div>
+          </div>
+        </label>`).join('');
+
+      box.querySelectorAll('.paper-item-chk').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const item = state.mistakes.find(x => x.id === chk.dataset.paperId);
+          if (item) {
+            item.inPaper = chk.checked;
+            saveState();
+            renderPaperStudio();
+          }
+        });
+      });
+
+      const sheetHtml = buildWorksheetHtml();
+      document.getElementById('paper-preview-surface').innerHTML = sheetHtml;
+      document.getElementById('print-sheet-root').innerHTML = sheetHtml;
+    }
+
+    function setupPaperControls() {
+      const bindCfg = (id, key, prop = 'value', isNum = false) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          state.paperConfig[key] = isNum ? (Number(e.target[prop]) || 60) : e.target[prop];
+          saveState();
+          renderPaperStudio();
+        });
+      };
+      bindCfg('paper-title-input', 'title');
+      bindCfg('paper-time-input', 'timeMinutes', 'value', true);
+      bindCfg('paper-space-input', 'spaceMode');
+      ['opt-inc-gaokao:incGaokao', 'opt-inc-mock:incMock', 'opt-inc-bridge:incBridge', 'opt-inc-answers:incAnswers'].forEach(pair => {
+        const [id, key] = pair.split(':');
+        document.getElementById(id).addEventListener('change', (e) => {
+          state.paperConfig[key] = e.target.checked;
+          saveState();
+          renderPaperStudio();
+        });
+      });
+
+      document.querySelectorAll('.quick-select-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.quickSelect;
+          state.mistakes.forEach(m => {
+            if (mode === 'red') m.inPaper = m.status === 'red';
+            else if (mode === 'math') m.inPaper = m.subject === '数学';
+            else if (mode === 'physics') m.inPaper = m.subject === '物理';
+            else if (mode === 'all') m.inPaper = true;
+          });
+          saveState();
+          renderPaperStudio();
+          showToast('已按策略更新强化练习卷题目');
+        });
+      });
+
+      document.getElementById('btn-print-pdf').addEventListener('click', () => {
+        const selected = state.mistakes.filter(m => m.inPaper);
+        if (selected.length === 0) {
+          showToast('请先至少勾选 1 道错题再打印 PDF');
+          return;
+        }
+        document.getElementById('print-sheet-root').innerHTML = buildWorksheetHtml();
+        window.print();
+      });
+
+      document.getElementById('btn-export-paper-html').addEventListener('click', () => {
+        const selected = state.mistakes.filter(m => m.inPaper);
+        if (selected.length === 0) {
+          showToast('请先至少勾选 1 道错题再导出试卷');
+          return;
+        }
+        const standalone = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>${escapeHtml(state.paperConfig.title)}</title><script src="https://cdn.tailwindcss.com/3.4.17"><\/script><style>@page{size:A4;margin:14mm 15mm;}@media print{.no-print{display:none!important;}.print-break-inside-avoid{break-inside:avoid;}.print-page-break{break-before:page;}}</style>  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#1C1917" />
+</head><body class="bg-slate-100 p-6 print:bg-white print:p-0"><div class="max-w-4xl mx-auto mb-4 flex justify-end no-print"><button onclick="window.print()" class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-bold shadow">打印 / 另存为 PDF</button></div><div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow print:shadow-none print:p-0">${buildWorksheetHtml(true)}</div></body></html>`;
+        triggerFileDownload(standalone, `${state.paperConfig.title.replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g, '_')}.html`, 'text/html;charset=utf-8');
+        showToast('独立强化试卷已下载！双击打开即可打印或存为 PDF');
+      });
+    }
+
+    // ==================== VIEW 4: TSINGHUA / PKU GAP ANALYZER ====================
+    function renderGapAnalyzer() {
+      const slidersEl = document.getElementById('score-sliders-container');
+      slidersEl.innerHTML = SUBJECT_META.map(s => {
+        const val = state.scores[s.key];
+        const diff = val - s.target;
+        const diffText = diff >= 0 ? `<span class="text-emerald-600 font-bold">+${diff} (达标)</span>` : `<span class="text-rose-600 font-bold">${diff} 分</span>`;
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-800">${s.name} <span class="text-slate-400 font-normal">(清北线 ${s.target}/${s.max})</span></span>
+              <div class="flex items-center gap-2">
+                <span class="font-mono font-extrabold text-slate-900">${val}</span>
+                ${diffText}
+              </div>
+            </div>
+            <input type="range" min="0" max="${s.max}" value="${val}" data-score-key="${s.key}" class="score-slider w-full accent-indigo-600 cursor-pointer" />
+          </div>`;
+      }).join('');
+
+      slidersEl.querySelectorAll('.score-slider').forEach(inp => {
+        inp.addEventListener('input', () => {
+          state.scores[inp.dataset.scoreKey] = Number(inp.value);
+          saveState();
+          renderGapAnalyzer();
+        });
+      });
+
+      const total = Object.values(state.scores).reduce((a, b) => a + b, 0);
+      const targetTotal = 685;
+      const gap = targetTotal - total;
+
+      document.getElementById('gap-total-score').textContent = total;
+      const badge = document.getElementById('gap-diff-badge');
+      if (gap <= 0) {
+        badge.textContent = `已达江西清北裸分线 (+${Math.abs(gap)}分)`;
+        badge.className = 'mt-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/30 text-emerald-200 inline-block';
+      } else if (gap <= 20) {
+        badge.textContent = `距清北裸分差 ${gap} 分（已入清北强基冲刺区）`;
+        badge.className = 'mt-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/30 text-amber-200 inline-block';
+      } else {
+        badge.textContent = `距清北裸分差 ${gap} 分（必须强攻拉分学科）`;
+        badge.className = 'mt-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-500/30 text-rose-200 inline-block';
+      }
+
+      // Compute Weakest Subjects
+      const gapsBySub = SUBJECT_META.map(s => ({
+        ...s,
+        current: state.scores[s.key],
+        loss: s.target - state.scores[s.key],
+        pct: Math.round((state.scores[s.key] / s.max) * 100)
+      })).sort((a, b) => b.loss - a.loss);
+
+      const topWeak = gapsBySub.slice(0, 2);
+      const redMistakes = state.mistakes.filter(m => m.status === 'red');
+      const mathPhysSum = state.scores.math + state.scores.physics;
+
+      // Render Strict Coach Diagnosis
+      document.getElementById('strict-diagnosis-body').innerHTML = `
+        <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm">
+          <strong class="text-rose-800">1. 首要提分突破口：${topWeak[0].name}（距清北线差 ${Math.max(0, topWeak[0].loss)} 分）与 ${topWeak[1].name}（差 ${Math.max(0, topWeak[1].loss)} 分）。</strong>
+          高二上阶段若数学与物理合计（当前 <strong>${mathPhysSum}/250</strong>）未能达到 225+，高三阶段在全省顶尖竞争中将处于明显劣势，建议优先夯实数理核心模块。
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+          <strong class="text-slate-900">2. 错题库暴露的真实病灶：</strong>
+          你当前还有 <strong class="text-rose-600">${redMistakes.length} 道红灯高危错题</strong> 未清零，集中在「${[...new Set(redMistakes.map(x => x.module))].join('、') || '暂无红灯，继续保持'}」。清北生与普通 620 分考生的分水岭不在刷题量，而在于<strong>同一类压轴模型绝不犯第二次错</strong>。
+        </div>
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm">
+          <strong class="text-amber-900">3. 务实梯队定位与保底策略参考：</strong>
+          ${total >= 675
+            ? '当前水准已稳进清北/华五核心圈，盯紧清北姚班/智班/图灵班及强基校测，切忌语文英语翻车！'
+            : total >= 655
+            ? '距离清北裸分只差临门一脚（10–30分），强烈建议【清北强基计划（85%高考+15%校测）】与【上交ACM/复旦微电子/中科大/浙大图灵】双保险同步布局。'
+            : '客观来看：按目前 ' + total + ' 分的节奏，距离清北以及华五/C9 热门 AI、芯片、计算机专业（参考2025全国平均667–676分）仍有明显差距。好在目前处于高二上学期，还有充足的18个月系统提升窗口——建议立即减少低效重复刷题，集中精力系统攻克数学物理压轴题与红灯错题。'}
+        </div>
+      `;
+
+      // Render Action Roadmap
+      document.getElementById('roadmap-body').innerHTML = `
+        <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs sm:text-sm">
+          <strong class="text-indigo-900">阶段一（高二上剩余时间 · 筑底攻坚）：</strong>
+          每周必须完成 <strong>2 套</strong> 本系统生成的「红灯错题强化卷」（打印纸质限时盲写）。数学重点突破圆锥曲线算理与数列递推，物理把静电场+磁场动量微元打穿，高二上期末必须把总分拉上 <strong>${Math.min(685, total + 25)} 分</strong>。
+        </div>
+        <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 text-xs sm:text-sm">
+          <strong class="text-sky-900">阶段二（高二下 · 强基/竞赛桥接期）：</strong>
+          利用选必二/选必三（导数、电磁感应）同步切入<strong>清北强基校测</strong>与数学/物理联赛一试核心工具（齐次化、极点极线、配速法、高斯定理）。目标：高二下末数学稳定 135+、物理 90+。
+        </div>
+        <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm">
+          <strong class="text-emerald-900">阶段三（高三一轮/二轮 · 江西省前50狙击）：</strong>
+          新课标Ⅰ卷语数外+江西自主物理化全真套卷限时拉练，英语冲 142+、语文稳 125+ 绝不拖后腿；同步报名清北强基计划（降分幅度 5–30 分），锁定清北或华五 AI/微电子/计算机王牌专业！
+        </div>
+      `;
+
+      // Render Charts
+      renderGapCharts(total);
+    }
+
+    function renderGapCharts(total) {
+      const radarCtx = document.getElementById('radar-chart');
+      const tierCtx = document.getElementById('tier-chart');
+      if (!radarCtx || !tierCtx || typeof Chart === 'undefined') return;
+
+      if (radarChartInstance) radarChartInstance.destroy();
+      if (tierChartInstance) tierChartInstance.destroy();
+
+      const userPcts = SUBJECT_META.map(s => Math.round((state.scores[s.key] / s.max) * 100));
+      const targetPcts = SUBJECT_META.map(s => Math.round((s.target / s.max) * 100));
+
+      radarChartInstance = new Chart(radarCtx, {
+        type: 'radar',
+        data: {
+          labels: SUBJECT_META.map(s => s.name),
+          datasets: [
+            {
+              label: '江西清北标杆 (685分模型)',
+              data: targetPcts,
+              borderColor: '#4f46e5',
+              backgroundColor: 'rgba(79, 70, 229, 0.14)',
+              borderWidth: 2,
+              pointRadius: 3
+            },
+            {
+              label: '你当前高二上实测',
+              data: userPcts,
+              borderColor: '#e11d48',
+              backgroundColor: 'rgba(225, 29, 72, 0.18)',
+              borderWidth: 2.5,
+              pointRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 40,
+              max: 100,
+              ticks: { stepSize: 15, font: { size: 10 } }
+            }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { font: { size: 11 } } }
+          }
+        }
+      });
+
+      tierChartInstance = new Chart(tierCtx, {
+        type: 'bar',
+        data: {
+          labels: ['你当前', '哈工大', '南大', '中科大/浙大', '复旦/上交', '清北强基参考', '清北裸分'],
+          datasets: [{
+            label: '物理类参考分数线 (分)',
+            data: [total, 666.7, 667.0, 670.6, 676.0, 670.0, 686.3],
+            backgroundColor: [
+              total >= 685 ? '#10b981' : '#e11d48',
+              '#94a3b8', '#94a3b8', '#64748b', '#475569', '#f59e0b', '#4f46e5'
+            ],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { min: Math.max(450, Math.min(total - 30, 580)), max: 710, ticks: { font: { size: 11 } } },
+            x: { ticks: { font: { size: 11 } } }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+    }
+
+    // ==================== VIEW 5: DESKTOP EXPORT & JSON BACKUP ====================
+    function triggerFileDownload(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadStandaloneDesktopApp() {
+      const snapshot = JSON.stringify({
+        mistakes: state.mistakes,
+        scores: state.scores,
+        paperConfig: state.paperConfig
+      }).replace(/<\/script>/gi, '<\\/script>');
+
+      const docClone = document.documentElement.cloneNode(true);
+      // Remove any previously injected snapshot script
+      docClone.querySelectorAll('script[data-embedded-snapshot]').forEach(s => s.remove());
+      const snapScript = document.createElement('script');
+      snapScript.setAttribute('data-embedded-snapshot', 'true');
+      snapScript.textContent = `window.__EMBEDDED_MISTAKE_OS_STATE__ = ${snapshot};`;
+      docClone.querySelector('head').appendChild(snapScript);
+
+      const finalHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      triggerFileDownload(finalHtml, '清北错题OS_江西2028桌面版.html', 'text/html;charset=utf-8');
+      showToast('完整桌面版 App 已打包下载！保存到桌面双击即可离线使用');
+    }
+
+    function copyTextSafe(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('复制失败，请手动选中复制');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function buildGeminiHandoutPrompt() {
+      const selected = state.mistakes.filter(m => m.inPaper);
+      const list = selected.length > 0 ? selected : state.mistakes.slice(0, 3);
+      const total = Object.values(state.scores).reduce((a, b) => a + b, 0);
+      const scoreStr = SUBJECT_META.map(s => `${s.name}:${state.scores[s.key]}`).join('，');
+      const itemsStr = list.map((m, i) => `【错题${i + 1}】[${m.subject}·${m.module}] ${m.title}\n原题：${m.question}\n我的卡壳点：${m.wrongAttempt}\n错因：${m.rootCause}`).join('\n\n');
+      return `你现在是我的江西2028届物理类清北私教（书面温和、严谨专业）。我目前高二上，最近成绩：${scoreStr}（总分${total}）。请根据我以下${list.length}道核心错题，为我编写一份可直接打印的深度专题强化讲义（包含：错因共性提炼、近10年新课标Ⅰ卷/江西卷同源母题精讲、2道高难度名校变式训练、强基计划与竞赛升维衔接，以及独立参考答案页）：\n\n${itemsStr}`;
+    }
+
+    function renderMarkdownToA4Html(mdText, modelUsed) {
+      const today = new Date().toISOString().slice(0, 10);
+      const lines = String(mdText || '').split(/\r?\n/);
+      let bodyHtml = '';
+      let inList = false;
+
+      const formatInline = (s) => escapeHtml(s)
+        .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-slate-950">$1</strong>')
+        .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-slate-100 text-slate-800 font-mono text-[0.9em]">$1</code>');
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          if (inList) { bodyHtml += '</ul>'; inList = false; }
+          continue;
+        }
+        if (/^---+$/.test(line)) {
+          if (inList) { bodyHtml += '</ul>'; inList = false; }
+          bodyHtml += '<hr class="my-4 border-slate-300" />';
+        } else if (line.startsWith('### ')) {
+          if (inList) { bodyHtml += '</ul>'; inList = false; }
+          bodyHtml += `<h3 class="text-sm font-extrabold text-indigo-900 mt-4 mb-1.5">${formatInline(line.slice(4))}</h3>`;
+        } else if (line.startsWith('## ')) {
+          if (inList) { bodyHtml += '</ul>'; inList = false; }
+          bodyHtml += `<h2 class="text-base font-black text-slate-950 mt-5 mb-2 pb-1 border-b border-slate-300">${formatInline(line.slice(3))}</h2>`;
+        } else if (line.startsWith('# ')) {
+          if (inList) { bodyHtml += '</ul>'; inList = false; }
+          bodyHtml += `<h1 class="text-lg font-black text-slate-950 mt-4 mb-2">${formatInline(line.slice(2))}</h1>`;
+        } else if (line.startsWith('> ')) {
+          if (inList) { bodyHtml += '</ul>'; inList = false; }
+          bodyHtml += `<blockquote class="my-2 pl-3 border-l-4 border-indigo-500 bg-indigo-50/50 py-1.5 pr-2 text-xs text-slate-800 rounded-r">${formatInline(line.slice(2))}</blockquote>`;
+        } else if (/^[-*]\s+/.test(line)) {
+          if (!inList) { bodyHtml += '<ul class="list-disc pl-5 space-y-1 my-1.5 text-xs sm:text-sm text-slate-800 leading-relaxed">'; inList = true; }
+          bodyHtml += `<li>${formatInline(line.replace(/^[-*]\s+/, ''))}</li>`;
+        } else {
+          if (inList) { bodyHtml += '</ul>'; inList = false; }
+          bodyHtml += `<p class="my-1.5 text-xs sm:text-sm text-slate-800 leading-relaxed">${formatInline(line)}</p>`;
+        }
+      }
+      if (inList) bodyHtml += '</ul>';
+
+      return `
+        <div class="text-slate-900">
+          <div class="border-b-2 border-slate-900 pb-3 mb-5 text-center">
+            <div class="text-[11px] tracking-widest uppercase text-slate-500 font-bold mb-1">TSINGHUA / PKU CUSTOM HANDOUT · 江西2028届物理类</div>
+            <h1 class="text-xl font-black text-slate-950">清北定向错题专题强化讲义（Gemini 实时定制）</h1>
+            <div class="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs text-slate-600">
+              <span>生成日期：${today}</span>
+              <span>推理模型：<strong>${escapeHtml(modelUsed)}</strong></span>
+              <span>姓名：____________</span>
+            </div>
+          </div>
+          <div>${bodyHtml}</div>
+        </div>`;
+    }
+
+    function getSelectedGeminiModel() {
+      const sel = document.getElementById('gemini-model-select');
+      const customInp = document.getElementById('gemini-custom-model-input');
+      if (sel && sel.value === 'custom') {
+        return (customInp?.value || '').trim() || 'gemini-4-neon';
+      }
+      return (sel?.value || 'gemini-4-neon').trim();
+    }
+
+    async function callGeminiDirectHandout() {
+      const keyInput = document.getElementById('gemini-api-key-input');
+      const statusEl = document.getElementById('gemini-api-status');
+      const outWrap = document.getElementById('gemini-handout-output-wrap');
+      const outEl = document.getElementById('gemini-handout-output');
+      const renderedEl = document.getElementById('gemini-handout-rendered');
+      const autoPrint = document.getElementById('gemini-auto-print-chk')?.checked;
+      const modelId = getSelectedGeminiModel();
+
+      let apiKey = (keyInput?.value || '').trim();
+      if (!apiKey) {
+        try { apiKey = localStorage.getItem('THU_PKU_GEMINI_API_KEY') || ''; } catch (e) {}
+      }
+      if (!apiKey) {
+        statusEl.textContent = '请先填入你的 Gemini API Key，或使用左侧「零配置一键复制」方式。';
+        showToast('未检测到 API Key，请先粘贴保存或使用一键复制');
+        return;
+      }
+      statusEl.textContent = `正在使用 ${modelId} 生成专题讲义并排版...`;
+      try {
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey
+          },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: buildGeminiHandoutPrompt() }] }]
+          })
+        });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const data = await resp.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error('返回内容为空');
+
+        outEl.textContent = text;
+        const a4Html = renderMarkdownToA4Html(text, modelId);
+        renderedEl.innerHTML = a4Html;
+        document.getElementById('print-sheet-root').innerHTML = a4Html;
+        outWrap.classList.remove('hidden');
+        statusEl.textContent = `已通过 ${modelId} 生成并排版完成！`;
+        showToast('A4 专题讲义已渲染完成');
+
+        if (autoPrint) {
+          setTimeout(() => window.print(), 250);
+        }
+      } catch (err) {
+        statusEl.textContent = `调用 ${modelId} 失败（${err.message}；注意 gemini-4-neon/carbon 需开启 Paid Tier，免费密钥可切至 gemini-4-hydrogen）。`;
+        showToast('API 直连失败，可切换模型或改用一键复制方式');
+      }
+    }
+
+    function setupDesktopAndBackup() {
+      const modelSel = document.getElementById('gemini-model-select');
+      const customInp = document.getElementById('gemini-custom-model-input');
+      try {
+        const savedKey = localStorage.getItem('THU_PKU_GEMINI_API_KEY');
+        if (savedKey) document.getElementById('gemini-api-key-input').value = savedKey;
+        const savedModel = localStorage.getItem('THU_PKU_GEMINI_MODEL');
+        if (savedModel && modelSel) {
+          const exists = Array.from(modelSel.options).some(o => o.value === savedModel);
+          if (exists) {
+            modelSel.value = savedModel;
+          } else {
+            modelSel.value = 'custom';
+            customInp.classList.remove('hidden');
+            customInp.value = savedModel;
+          }
+        }
+      } catch (e) {}
+
+      modelSel.addEventListener('change', () => {
+        const isCustom = modelSel.value === 'custom';
+        customInp.classList.toggle('hidden', !isCustom);
+        if (!isCustom) {
+          try { localStorage.setItem('THU_PKU_GEMINI_MODEL', modelSel.value); } catch (e) {}
+        }
+      });
+      customInp.addEventListener('input', () => {
+        const v = customInp.value.trim();
+        if (v) {
+          try { localStorage.setItem('THU_PKU_GEMINI_MODEL', v); } catch (e) {}
+        }
+      });
+
+      document.getElementById('btn-print-generated-handout').addEventListener('click', () => {
+        const rendered = document.getElementById('gemini-handout-rendered').innerHTML;
+        if (!rendered) return;
+        document.getElementById('print-sheet-root').innerHTML = rendered;
+        window.print();
+      });
+
+      document.getElementById('btn-download-generated-handout').addEventListener('click', () => {
+        const rendered = document.getElementById('gemini-handout-rendered').innerHTML;
+        if (!rendered) return;
+        const standalone = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>清北定向错题专题强化讲义</title><script src="https://cdn.tailwindcss.com/3.4.17"><\/script><style>@page{size:A4;margin:14mm 15mm;}@media print{.no-print{display:none!important;}}</style>  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#1C1917" />
+</head><body class="bg-slate-100 p-6 print:bg-white print:p-0"><div class="max-w-4xl mx-auto mb-4 flex justify-end no-print"><button onclick="window.print()" class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-bold shadow">打印 / 另存为 PDF</button></div><div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow print:shadow-none print:p-0">${rendered}</div></body></html>`;
+        triggerFileDownload(standalone, `清北专题强化讲义_${new Date().toISOString().slice(0, 10)}.html`, 'text/html;charset=utf-8');
+        showToast('独立 A4 专题讲义已下载！');
+      });
+
+      document.getElementById('btn-copy-gemini-prompt').addEventListener('click', () => {
+        copyTextSafe(buildGeminiHandoutPrompt(), '已复制 Gemini 讲义定制数据包！直接粘贴发给 Gemini 即可生成专题讲义');
+      });
+      document.getElementById('btn-copy-gemini-desktop').addEventListener('click', () => {
+        copyTextSafe(buildGeminiHandoutPrompt(), '已复制当前错题讲义协作包！直接粘贴给 Gemini 即可开始编写讲义');
+      });
+      document.getElementById('btn-save-api-key').addEventListener('click', () => {
+        const val = document.getElementById('gemini-api-key-input').value.trim();
+        try {
+          if (val) localStorage.setItem('THU_PKU_GEMINI_API_KEY', val);
+          else localStorage.removeItem('THU_PKU_GEMINI_API_KEY');
+          showToast(val ? 'API Key 已保存在本机浏览器中' : '已清除本机 API Key');
+        } catch (e) {
+          showToast('当前预览环境不支持持久化保存 Key，请下载到桌面后保存');
+        }
+      });
+      document.getElementById('btn-run-gemini-handout').addEventListener('click', callGeminiDirectHandout);
+      document.getElementById('btn-copy-generated-handout').addEventListener('click', () => {
+        copyTextSafe(document.getElementById('gemini-handout-output').textContent, '已复制讲义全文');
+      });
+      document.getElementById('btn-download-desktop-side').addEventListener('click', downloadStandaloneDesktopApp);
+      document.getElementById('btn-download-desktop-main').addEventListener('click', downloadStandaloneDesktopApp);
+
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const payload = JSON.stringify({
+          exportedAt: new Date().toISOString(),
+          mistakes: state.mistakes,
+          scores: state.scores,
+          paperConfig: state.paperConfig
+        }, null, 2);
+        triggerFileDownload(payload, `清北错题库备份_${new Date().toISOString().slice(0, 10)}.json`, 'application/json;charset=utf-8');
+        showToast('错题库 JSON 备份已导出');
+      });
+
+      document.getElementById('input-import-json').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!Array.isArray(parsed.mistakes) || parsed.mistakes.length === 0) {
+              showToast('导入失败：JSON 文件中没有有效的错题数据');
+              return;
+            }
+            state.mistakes = parsed.mistakes;
+            if (parsed.scores) state.scores = { ...DEFAULT_SCORES, ...parsed.scores };
+            if (parsed.paperConfig) state.paperConfig = { ...state.paperConfig, ...parsed.paperConfig };
+            state.selectedMistakeId = state.mistakes[0].id;
+            saveState();
+            renderVault();
+            showToast(`成功恢复 ${state.mistakes.length} 道错题记录！`);
+          } catch (err) {
+            showToast('JSON 格式解析失败，请检查备份文件');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+    }
+
+    // ==================== INITIALIZATION ====================
+    function initApp() {
+      loadState();
+      updateCountdown();
+
+      // Nav & Mobile drawer
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.nav));
+      });
+      document.getElementById('top-btn-publish').addEventListener('click', () => switchView('publish'));
+      document.getElementById('cover-btn-publish').addEventListener('click', () => switchView('publish'));
+      document.getElementById('cover-btn-gap').addEventListener('click', () => switchView('gap'));
+      document.getElementById('top-btn-paper').addEventListener('click', () => switchView('paper'));
+      document.getElementById('mobile-quick-add').addEventListener('click', () => switchView('publish'));
+
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      });
+      const closeDrawer = () => {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      };
+      document.getElementById('close-sidebar-btn').addEventListener('click', closeDrawer);
+      overlay.addEventListener('click', closeDrawer);
+
+      // Vault filters
+      document.getElementById('filter-search').addEventListener('input', (e) => {
+        state.filters.search = e.target.value;
+        renderVault();
+      });
+      document.getElementById('filter-subject').addEventListener('change', (e) => {
+        state.filters.subject = e.target.value;
+        renderVault();
+      });
+      document.getElementById('filter-status').addEventListener('change', (e) => {
+        state.filters.status = e.target.value;
+        renderVault();
+      });
+      document.getElementById('filter-cause').addEventListener('change', (e) => {
+        state.filters.cause = e.target.value;
+        renderVault();
+      });
+
+      // Delete modal
+      document.getElementById('modal-cancel-btn').addEventListener('click', () => {
+        state.pendingDeleteId = null;
+        document.getElementById('confirm-modal').classList.add('hidden');
+      });
+      document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+        if (state.pendingDeleteId) {
+          state.mistakes = state.mistakes.filter(m => m.id !== state.pendingDeleteId);
+          state.pendingDeleteId = null;
+          state.selectedMistakeId = state.mistakes[0]?.id || null;
+          saveState();
+          renderVault();
+          showToast('已删除该错题');
+        }
+        document.getElementById('confirm-modal').classList.add('hidden');
+      });
+
+      // Gap reset
+      document.getElementById('btn-reset-scores').addEventListener('click', () => {
+        state.scores = { ...DEFAULT_SCORES };
+        saveState();
+        renderGapAnalyzer();
+        showToast('已恢复默认高二上摸底成绩');
+      });
+
+      setupPublishView();
+      setupPaperControls();
+      setupDesktopAndBackup();
+
+      renderVault();
+      lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => { initApp(); if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { navigator.serviceWorker.register('./sw.js').catch(() => {}); } });
+  </script>
+</body>
+</html>
