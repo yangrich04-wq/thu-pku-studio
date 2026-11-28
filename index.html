@@ -8,7 +8,208 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%231C1917'/%3E%3Cg transform='translate(60,60)' stroke='%23D97757' stroke-width='5' stroke-linecap='round'%3E%3Cline x1='0' y1='-34' x2='0' y2='-16'/%3E%3Cline x1='0' y1='16' x2='0' y2='34'/%3E%3Cline x1='-34' y1='0' x2='-16' y2='0'/%3E%3Cline x1='16' y1='0' x2='34' y2='0'/%3E%3Cline x1='-24' y1='-24' x2='-11.5' y2='-11.5'/%3E%3Cline x1='11.5' y1='11.5' x2='24' y2='24'/%3E%3Cline x1='24' y1='-24' x2='11.5' y2='-11.5'/%3E%3Cline x1='-11.5' y1='11.5' x2='-24' y2='24'/%3E%3C/g%3E%3Ccircle cx='60' cy='60' r='8.5' fill='%23FAF8F5'/%3E%3Ccircle cx='60' cy='60' r='3.5' fill='%23C8613E'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <style>
+    /* ==================== 1:1 《方法全书》极品讲义排版系统 ==================== */
+    .tb-doc {
+      font-family: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+      color: #1A1A1A;
+      line-height: 1.72;
+      font-size: 13.5px;
+      background: #FFFFFF;
+    }
+    .tb-doc .katex { font-size: 1.03em; }
+    .tb-doc .katex-display { margin: 0.65em 0; overflow-x: auto; overflow-y: hidden; }
+    .tb-banner {
+      background: #1E436D;
+      color: #FFFFFF;
+      padding: 22px 26px 20px;
+      border-radius: 4px;
+      margin-bottom: 18px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .tb-banner-sub {
+      font-family: 'Inter', 'Noto Sans SC', sans-serif;
+      font-size: 11px;
+      color: #B8CEE8;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .tb-banner-title {
+      font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+      margin: 0 0 8px 0;
+    }
+    .tb-banner-lead {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 12px;
+      color: #D9E5F4;
+      line-height: 1.6;
+      margin: 0;
+    }
+    .tb-sec-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 20px 0 10px 0;
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #1E436D;
+      break-after: avoid;
+    }
+    .tb-sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      background: #1E436D;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 3px;
+      flex-shrink: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .tb-box {
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 13px 0;
+      border: 1px solid #CBD5E1;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .tb-box-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 13px;
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .tb-box-bd {
+      padding: 11px 14px;
+      font-size: 13px;
+      line-height: 1.72;
+    }
+    /* Color Themes matching 立体几何-方法全书.pdf */
+    .tb-koujue { border-color: #C7A35B; background: #FBF7EC; }
+    .tb-koujue .tb-box-hd { background: #9A6F1C; }
+    .tb-method { border-color: #8CA9C7; background: #F5F8FC; }
+    .tb-method .tb-box-hd { background: #1E436D; }
+    .tb-record { border-color: #D49494; background: #FDF5F5; }
+    .tb-record .tb-box-hd { background: #9A2B2B; }
+    .tb-example { border-color: #C9A65E; background: #FCF9F0; }
+    .tb-example .tb-box-hd { background: #967018; }
+    .tb-solution { border-color: #7DB097; background: #F4FAF7; }
+    .tb-solution .tb-box-hd { background: #1D6B48; }
+    .tb-strongbase { border-color: #C68A90; background: #FDF4F6; }
+    .tb-strongbase .tb-box-hd { background: #851D2B; }
+    .tb-variant { border-color: #A78BBE; background: #FAF7FC; }
+    .tb-variant .tb-box-hd { background: #5B2B82; }
+    .tb-summary { border-color: #6EA08B; background: #F2F8F5; }
+    .tb-summary .tb-box-hd { background: #164A35; }
+    .tb-answer-space {
+      margin-top: 10px;
+      min-height: 84px;
+      border: 1px dashed #94A3B8;
+      border-radius: 4px;
+      background: #FFFFFF;
+      padding: 5px 8px;
+      text-align: right;
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 10px;
+      color: #94A3B8;
+    }
+    /* Micro Badges matching 得分点 / 必写 / 可省 / 卷面可写 / 仅草稿验算 / 先证后用 */
+    .tb-tag {
+      display: inline-block;
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 0.5px 6px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: 1px;
+      line-height: 1.45;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .tb-tag-score { background: #B8651B; color: #FFFFFF; }
+    .tb-tag-must { background: #FFFFFF; color: #1E436D; border: 1px solid #1E436D; }
+    .tb-tag-opt { background: #FFFFFF; color: #64748B; border: 1px solid #94A3B8; }
+    .tb-tag-write { background: #FFFFFF; color: #1D6B48; border: 1px solid #1D6B48; }
+    .tb-tag-draft { background: #FFFFFF; color: #B8651B; border: 1px solid #B8651B; }
+    .tb-tag-prove { background: #FFFFFF; color: #7C3AED; border: 1px solid #7C3AED; }
+    .tb-tag-pill { background: #FFFFFF; color: #5B2B82; font-size: 10px; padding: 1px 7px; border-radius: 3px; font-weight: 700; }
+    /* Academic Booktabs Table */
+    .tb-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 12px;
+      font-family: 'Noto Sans SC', sans-serif;
+    }
+    .tb-table thead tr {
+      border-top: 1.8px solid #1E293B;
+      border-bottom: 1px solid #475569;
+    }
+    .tb-table th {
+      text-align: left;
+      padding: 6px 8px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .tb-table td {
+      padding: 6px 8px;
+      border-bottom: 0.5px solid #E2E8F0;
+      vertical-align: top;
+      color: #1E293B;
+    }
+    .tb-table tbody tr:last-child td {
+      border-bottom: 1.8px solid #1E293B;
+    }
+    .tb-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #1E436D;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      margin-right: 4px;
+      vertical-align: 1px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .tb-footer-meta {
+      margin-top: 22px;
+      padding-top: 8px;
+      border-top: 1px solid #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 10.5px;
+      color: #64748B;
+    }
+
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700;900&display=swap');
     body {
       font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -171,7 +372,11 @@
           <span class="flex items-center gap-2.5"><i data-lucide="plus-circle" class="w-4 h-4"></i>发布新错题</span>
           <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">自动配题</span>
         </button>
-        <button data-nav="paper" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-white transition-colors">
+        <button data-nav="ai-studio" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:bg-stone-900 hover:text-white transition-colors">
+          <span class="flex items-center gap-2.5"><i data-lucide="sparkles" class="w-4 h-4"></i>AI 讲义对话台</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#D97757]/25 text-[#F3B69E] font-semibold">Carbon/Neon</span>
+        </button>
+        <button data-nav="paper" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:bg-stone-900 hover:text-white transition-colors">
           <span class="flex items-center gap-2.5"><i data-lucide="printer" class="w-4 h-4"></i>组卷与 PDF 打印</span>
           <span id="nav-count-paper" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold">0</span>
         </button>
@@ -205,6 +410,9 @@
           </span>
         </div>
         <div class="flex items-center gap-2">
+          <button id="top-btn-ai" class="px-3.5 py-2 rounded-xl bg-[#C8613E] hover:bg-[#B25333] text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>AI 讲义对话
+          </button>
           <button id="top-btn-publish" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors">
             <i data-lucide="plus" class="w-4 h-4"></i>直接发错题
           </button>
@@ -445,6 +653,86 @@
               </button>
             </div>
           </form>
+        </section>
+
+        <!-- ==================== VIEW 6: DEDICATED AI HANDOUT CHAT STUDIO ==================== -->
+        <section id="view-ai-studio" class="hidden space-y-4">
+          <!-- Model, Mode & Quick Key Config Header -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD3] p-4 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#1C1917] text-[#FAF8F5] text-xs font-bold">
+                  <i data-lucide="cpu" class="w-3.5 h-3.5 text-[#D97757]"></i>模型
+                </span>
+                <select id="chat-model-select" class="px-3 py-1.5 rounded-xl border border-stone-300 bg-[#FAF8F5] text-xs font-bold text-stone-800 focus:outline-none focus:border-[#C8613E]">
+                  <option value="gemini-4-carbon">gemini-4-carbon（最强数理推导 · 深度讲义）</option>
+                  <option value="gemini-4-neon">gemini-4-neon（旗舰均衡 · 快速高质）</option>
+                  <option value="gemini-4-hydrogen">gemini-4-hydrogen（日常快速 · 支持免费额度）</option>
+                  <option value="gemini-2.5-flash">gemini-2.5-flash（经典高速）</option>
+                  <option value="gemini-2.5-pro">gemini-2.5-pro（经典深度）</option>
+                  <option value="custom">自定义模型代码...</option>
+                </select>
+                <input id="chat-custom-model-input" type="text" placeholder="输入模型 ID" class="hidden w-40 px-2.5 py-1.5 rounded-xl border border-stone-300 text-xs" />
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1E436D]/10 border border-[#1E436D]/25 text-[#1E436D] text-xs font-bold cursor-pointer">
+                  <input id="chat-textbook-mode" type="checkbox" checked class="w-3.5 h-3.5 rounded text-[#1E436D]" />
+                  <span>《方法全书》1:1 极品讲义排版模式</span>
+                </label>
+                <button id="chat-toggle-config-btn" type="button" class="px-3 py-1.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-xs font-semibold text-stone-700 flex items-center gap-1">
+                  <i data-lucide="key-round" class="w-3.5 h-3.5"></i>API 设置
+                </button>
+                <button id="chat-clear-btn" type="button" class="px-3 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-rose-50 hover:text-rose-700 text-xs font-semibold text-stone-500">
+                  清空对话
+                </button>
+              </div>
+            </div>
+
+            <!-- Collapsible Inline API Config -->
+            <div id="chat-config-drawer" class="hidden pt-3 border-t border-stone-100 grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+              <div class="md:col-span-5 flex gap-1.5">
+                <input id="chat-api-key-input" type="password" autocomplete="off" spellcheck="false" placeholder="同步你的 Gemini API Key (AIza...)" class="flex-1 min-w-0 px-3 py-1.5 rounded-lg border border-stone-300 text-xs" />
+                <button id="chat-save-key-btn" type="button" class="px-3 py-1.5 rounded-lg bg-[#1C1917] text-white text-xs font-semibold shrink-0">保存</button>
+              </div>
+              <div class="md:col-span-5">
+                <input id="chat-base-url-input" type="text" placeholder="API 地址（默认官方 https://generativelanguage.googleapis.com）" class="w-full px-3 py-1.5 rounded-lg border border-stone-300 text-xs" />
+              </div>
+              <div class="md:col-span-2">
+                <button id="chat-test-conn-btn" type="button" class="w-full px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">检测连通</button>
+              </div>
+              <div id="chat-config-status" class="md:col-span-12 text-[11px] text-stone-500"></div>
+            </div>
+          </div>
+
+          <!-- Chat Stream Viewport -->
+          <div id="chat-messages-box" class="bg-white rounded-2xl border border-[#E6DFD3] shadow-sm p-4 sm:p-6 min-h-[430px] max-h-[62vh] overflow-y-auto scrollbar-thin space-y-5">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Quick Prompt Chips + Composer -->
+          <div class="bg-white rounded-2xl border border-[#E6DFD3] shadow-sm p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-chip="inject-mistakes" class="chat-chip px-2.5 py-1 rounded-lg bg-[#1E436D]/10 hover:bg-[#1E436D]/20 text-[#1E436D] text-[11px] font-bold transition-colors">
+                📎 注入已选错题到指令
+              </button>
+              <button type="button" data-chip="full-book" class="chat-chip px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-[11px] font-semibold transition-colors">
+                📘 按《方法全书》编一讲完整讲义
+              </button>
+              <button type="button" data-chip="gaokao-drill" class="chat-chip px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200 text-[11px] font-semibold transition-colors">
+                📝 编近10年高考真题+变式训练卷
+              </button>
+              <button type="button" data-chip="strongbase" class="chat-chip px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 text-[11px] font-semibold transition-colors">
+                🎓 清北强基与竞赛拔高专题
+              </button>
+            </div>
+            <div class="flex gap-2 items-end">
+              <textarea id="chat-prompt-input" rows="2" placeholder="像在 Gemini 聊天框一样自由输入指令（例如：针对我解析几何非对称韦达的错题，严格按《方法全书》版式写一讲含口诀、方法卡、例题卷面得分点、强基视角和2道限时变式的完整讲义）..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#C8613E]/20 focus:border-[#C8613E] resize-y"></textarea>
+              <button id="chat-send-btn" type="button" class="px-5 py-2.5 rounded-xl bg-[#1C1917] hover:bg-stone-800 text-[#FAF8F5] text-sm font-bold flex items-center gap-1.5 shrink-0 shadow-sm transition-colors">
+                <i data-lucide="send" class="w-4 h-4 text-[#D97757]"></i>发送
+              </button>
+            </div>
+          </div>
         </section>
 
         <!-- ==================== VIEW 3: CUSTOM DRILL & PDF STUDIO ==================== -->
@@ -1204,6 +1492,7 @@
     const VIEW_TITLES = {
       vault: ['错题精研库 · 永久掌握工作台', '严师模式已开启'],
       publish: ['直接发布新错题 · 智能配真题与强基桥接', '支持原图上传'],
+      'ai-studio': ['AI 讲义对话台 · Carbon / Neon 自由指令与极品 PDF 排版', '1:1 《方法全书》引擎'],
       paper: ['自定义错题强化卷工坊 · A4 打印 / PDF 导出', '含分离解析卷'],
       gap: ['江西2028物理类 · 清北差距诊断仪与严师方案', '官方位次基准'],
       desktop: ['桌面离线下载 · 数据备份与降维拓展雷达', '单文件永久运行']
@@ -1211,7 +1500,7 @@
 
     function switchView(viewName) {
       state.activeView = viewName;
-      ['vault', 'publish', 'paper', 'gap', 'desktop'].forEach(v => {
+      ['vault', 'publish', 'ai-studio', 'paper', 'gap', 'desktop'].forEach(v => {
         const sec = document.getElementById('view-' + v);
         if (sec) sec.classList.toggle('hidden', v !== viewName);
       });
@@ -1230,6 +1519,7 @@
       document.getElementById('sidebar-overlay').classList.add('hidden');
 
       if (viewName === 'vault') renderVault();
+      if (viewName === 'ai-studio') renderAiStudioView();
       if (viewName === 'paper') renderPaperStudio();
       if (viewName === 'gap') renderGapAnalyzer();
       lucide.createIcons();
@@ -2093,59 +2383,260 @@
       return `你现在是我的江西2028届物理类清北私教（书面温和、严谨专业）。我目前高二上，最近成绩：${scoreStr}（总分${total}）。请根据我以下${list.length}道核心错题，为我编写一份可直接打印的深度专题强化讲义（包含：错因共性提炼、近10年新课标Ⅰ卷/江西卷同源母题精讲、2道高难度名校变式训练、强基计划与竞赛升维衔接，以及独立参考答案页）：\n\n${itemsStr}`;
     }
 
-    function renderMarkdownToA4Html(mdText, modelUsed) {
-      const today = new Date().toISOString().slice(0, 10);
-      const lines = String(mdText || '').split(/\r?\n/);
-      let bodyHtml = '';
-      let inList = false;
+    function typesetMathIn(el) {
+      if (!el || typeof renderMathInElement !== 'function') return;
+      try {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false,
+          strict: false
+        });
+      } catch (e) {}
+    }
 
-      const formatInline = (s) => escapeHtml(s)
+    function formatTextbookInline(str) {
+      // Protect LaTeX segments before applying Markdown bold/code/badges so _ and * inside math are untouched
+      const mathTokens = [];
+      const masked = String(str || '').replace(/(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\$(?:\\.|[^$\\\n])+?\$|\\\((?:\\.|[^)\\\n])+?\\\))/g, (m) => {
+        const idx = mathTokens.length;
+        mathTokens.push(m);
+        return `@@MATH_${idx}@@`;
+      });
+
+      let out = escapeHtml(masked)
         .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-slate-950">$1</strong>')
-        .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-slate-100 text-slate-800 font-mono text-[0.9em]">$1</code>');
+        .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-slate-100 text-slate-800 font-mono text-[0.9em]">$1</code>')
+        .replace(/\[得分点\]/g, '<span class="tb-tag tb-tag-score">得分点</span>')
+        .replace(/\[必写\]/g, '<span class="tb-tag tb-tag-must">必写</span>')
+        .replace(/\[可省\]/g, '<span class="tb-tag tb-tag-opt">可省</span>')
+        .replace(/\[卷面可写\]/g, '<span class="tb-tag tb-tag-write">卷面可写</span>')
+        .replace(/\[补一句再写\]/g, '<span class="tb-tag tb-tag-write">补一句再写</span>')
+        .replace(/\[先证后用\]/g, '<span class="tb-tag tb-tag-prove">先证后用</span>')
+        .replace(/\[小题直接用\]/g, '<span class="tb-tag tb-tag-must">小题直接用</span>')
+        .replace(/\[仅草稿验算\]/g, '<span class="tb-tag tb-tag-draft">仅草稿验算</span>')
+        .replace(/\[强基·超纲\]/g, '<span class="tb-tag tb-tag-score">强基·超纲</span>')
+        .replace(/\u2776/g, '<span class="tb-step-num">1</span>')
+        .replace(/\u2777/g, '<span class="tb-step-num">2</span>')
+        .replace(/\u2778/g, '<span class="tb-step-num">3</span>')
+        .replace(/\u2779/g, '<span class="tb-step-num">4</span>')
+        .replace(/\u277a/g, '<span class="tb-step-num">5</span>');
 
-      for (const rawLine of lines) {
-        const line = rawLine.trim();
-        if (!line) {
-          if (inList) { bodyHtml += '</ul>'; inList = false; }
+      // Restore LaTeX (escaped only < and > for HTML safety, keeping backslashes/braces intact for KaTeX)
+      out = out.replace(/@@MATH_(\d+)@@/g, (_, i) => {
+        return mathTokens[Number(i)].replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      });
+      return out;
+    }
+
+    function renderTextbookBodyBlocks(mdText) {
+      const lines = String(mdText || '').split(/\r?\n/);
+      let html = '';
+      let i = 0;
+      let secCounter = 0;
+
+      const BOX_MAP = {
+        koujue: { cls: 'tb-koujue', defTitle: '口诀' },
+        method: { cls: 'tb-method', defTitle: '方法卡' },
+        conclusion: { cls: 'tb-method', defTitle: '核心结论' },
+        record: { cls: 'tb-record', defTitle: '你的记录 · 和你的学情有什么关系' },
+        trap: { cls: 'tb-record', defTitle: '易错警示' },
+        example: { cls: 'tb-example', defTitle: '高考真题例题' },
+        solution: { cls: 'tb-solution', defTitle: '卷面写法（得分点为估计）' },
+        strongbase: { cls: 'tb-strongbase', defTitle: '强基视角 · 竞赛降维工具' },
+        variant: { cls: 'tb-variant', defTitle: '变式训练' },
+        summary: { cls: 'tb-summary', defTitle: '本讲小结 · 下次怎么用' }
+      };
+
+      const renderInnerParagraphs = (innerLines) => {
+        let out = '';
+        let inUl = false;
+        let inMathBlock = false;
+        let mathBuf = [];
+        for (const raw of innerLines) {
+          const ln = raw.trim();
+          if (ln.startsWith('$$') && ln.endsWith('$$') && ln.length > 4) {
+            if (inUl) { out += '</ul>'; inUl = false; }
+            out += `<div class="my-2 text-center overflow-x-auto">${ln.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>`;
+            continue;
+          }
+          if (ln === '$$') {
+            if (inMathBlock) {
+              out += `<div class="my-2 text-center overflow-x-auto">$$\n${mathBuf.join('\n').replace(/</g, '&lt;').replace(/>/g, '&gt;')}\n$$</div>`;
+              mathBuf = [];
+              inMathBlock = false;
+            } else {
+              if (inUl) { out += '</ul>'; inUl = false; }
+              inMathBlock = true;
+            }
+            continue;
+          }
+          if (inMathBlock) { mathBuf.push(raw); continue; }
+          if (!ln) { if (inUl) { out += '</ul>'; inUl = false; } continue; }
+          if (/^[-*]\s+/.test(ln)) {
+            if (!inUl) { out += '<ul class="list-disc pl-5 space-y-1 my-1.5">'; inUl = true; }
+            out += `<li>${formatTextbookInline(ln.replace(/^[-*]\s+/, ''))}</li>`;
+          } else {
+            if (inUl) { out += '</ul>'; inUl = false; }
+            out += `<p class="my-1.5">${formatTextbookInline(ln)}</p>`;
+          }
+        }
+        if (inUl) out += '</ul>';
+        if (inMathBlock && mathBuf.length) out += `<div class="my-2 text-center">$$\n${mathBuf.join('\n')}\n$$</div>`;
+        return out;
+      };
+
+      while (i < lines.length) {
+        const line = lines[i].trim();
+        if (!line) { i++; continue; }
+
+        // 1. Custom Textbook Callout Block: :::type Title | RightTag
+        const boxMatch = line.match(/^:::(koujue|method|conclusion|record|trap|example|solution|strongbase|variant|summary)(?:\s+(.*))?$/i);
+        if (boxMatch) {
+          const bType = boxMatch[1].toLowerCase();
+          const meta = BOX_MAP[bType] || BOX_MAP.method;
+          const headerRaw = (boxMatch[2] || meta.defTitle).trim();
+          const [leftTitle, rightTag] = headerRaw.split('|').map(s => s.trim());
+          const inner = [];
+          i++;
+          while (i < lines.length && lines[i].trim() !== ':::') {
+            inner.push(lines[i]);
+            i++;
+          }
+          if (i < lines.length && lines[i].trim() === ':::') i++;
+          const rightHtml = rightTag
+            ? (bType === 'variant' ? `<span class="tb-tag-pill">${escapeHtml(rightTag)}</span>` : `<span class="text-[11px] opacity-90 font-medium">${formatTextbookInline(rightTag)}</span>`)
+            : '';
+          const answerZone = bType === 'variant' ? '<div class="tb-answer-space">答题区（限时独立盲写）</div>' : '';
+          html += `
+            <div class="tb-box ${meta.cls}">
+              <div class="tb-box-hd">
+                <span>${formatTextbookInline(leftTitle || meta.defTitle)}</span>
+                ${rightHtml}
+              </div>
+              <div class="tb-box-bd">
+                ${renderInnerParagraphs(inner)}
+                ${answerZone}
+              </div>
+            </div>`;
           continue;
         }
+
+        // 2. Display Math Block $$ ... $$
+        if (line === '$$') {
+          const mLines = [];
+          i++;
+          while (i < lines.length && lines[i].trim() !== '$$') {
+            mLines.push(lines[i]);
+            i++;
+          }
+          if (i < lines.length) i++;
+          html += `<div class="my-2.5 text-center overflow-x-auto">$$\n${mLines.join('\n').replace(/</g, '&lt;').replace(/>/g, '&gt;')}\n$$</div>`;
+          continue;
+        }
+
+        // 3. Markdown Table -> Academic Booktabs Table
+        if (line.startsWith('|') && i + 1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i + 1].trim())) {
+          const headerCells = line.split('|').slice(1, -1).map(c => c.trim());
+          i += 2;
+          const rows = [];
+          while (i < lines.length && lines[i].trim().startsWith('|')) {
+            rows.push(lines[i].trim().split('|').slice(1, -1).map(c => c.trim()));
+            i++;
+          }
+          html += `
+            <table class="tb-table">
+              <thead><tr>${headerCells.map(c => `<th>${formatTextbookInline(c)}</th>`).join('')}</tr></thead>
+              <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${formatTextbookInline(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+            </table>`;
+          continue;
+        }
+
+        // 4. Headings
+        if (line.startsWith('# ')) {
+          html += `<h1 class="font-sans text-xl font-black text-[#1E436D] mt-5 mb-2">${formatTextbookInline(line.slice(2))}</h1>`;
+          i++; continue;
+        }
+        if (line.startsWith('## ')) {
+          secCounter++;
+          const titleTxt = line.slice(3).replace(/^\d+[\.、\s]+/, '');
+          html += `<div class="tb-sec-heading"><span class="tb-sec-num">${secCounter}</span><span>${formatTextbookInline(titleTxt)}</span></div>`;
+          i++; continue;
+        }
+        if (line.startsWith('### ')) {
+          html += `<h3 class="font-sans text-sm font-extrabold text-[#1E436D] mt-4 mb-1.5">${formatTextbookInline(line.slice(4))}</h3>`;
+          i++; continue;
+        }
         if (/^---+$/.test(line)) {
-          if (inList) { bodyHtml += '</ul>'; inList = false; }
-          bodyHtml += '<hr class="my-4 border-slate-300" />';
-        } else if (line.startsWith('### ')) {
-          if (inList) { bodyHtml += '</ul>'; inList = false; }
-          bodyHtml += `<h3 class="text-sm font-extrabold text-indigo-900 mt-4 mb-1.5">${formatInline(line.slice(4))}</h3>`;
-        } else if (line.startsWith('## ')) {
-          if (inList) { bodyHtml += '</ul>'; inList = false; }
-          bodyHtml += `<h2 class="text-base font-black text-slate-950 mt-5 mb-2 pb-1 border-b border-slate-300">${formatInline(line.slice(3))}</h2>`;
-        } else if (line.startsWith('# ')) {
-          if (inList) { bodyHtml += '</ul>'; inList = false; }
-          bodyHtml += `<h1 class="text-lg font-black text-slate-950 mt-4 mb-2">${formatInline(line.slice(2))}</h1>`;
-        } else if (line.startsWith('> ')) {
-          if (inList) { bodyHtml += '</ul>'; inList = false; }
-          bodyHtml += `<blockquote class="my-2 pl-3 border-l-4 border-indigo-500 bg-indigo-50/50 py-1.5 pr-2 text-xs text-slate-800 rounded-r">${formatInline(line.slice(2))}</blockquote>`;
-        } else if (/^[-*]\s+/.test(line)) {
-          if (!inList) { bodyHtml += '<ul class="list-disc pl-5 space-y-1 my-1.5 text-xs sm:text-sm text-slate-800 leading-relaxed">'; inList = true; }
-          bodyHtml += `<li>${formatInline(line.replace(/^[-*]\s+/, ''))}</li>`;
-        } else {
-          if (inList) { bodyHtml += '</ul>'; inList = false; }
-          bodyHtml += `<p class="my-1.5 text-xs sm:text-sm text-slate-800 leading-relaxed">${formatInline(line)}</p>`;
+          html += '<hr class="my-4 border-slate-300" />';
+          i++; continue;
+        }
+        if (line.startsWith('> ')) {
+          const qLines = [];
+          while (i < lines.length && lines[i].trim().startsWith('> ')) {
+            qLines.push(lines[i].trim().slice(2));
+            i++;
+          }
+          html += `<div class="tb-box tb-koujue"><div class="tb-box-bd">${renderInnerParagraphs(qLines)}</div></div>`;
+          continue;
+        }
+        if (/^[-*]\s+/.test(line)) {
+          const listItems = [];
+          while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+            listItems.push(lines[i].trim().replace(/^[-*]\s+/, ''));
+            i++;
+          }
+          html += `<ul class="list-disc pl-5 space-y-1 my-2">${listItems.map(it => `<li>${formatTextbookInline(it)}</li>`).join('')}</ul>`;
+          continue;
+        }
+
+        // Standard paragraph
+        html += `<p class="my-1.5">${formatTextbookInline(line)}</p>`;
+        i++;
+      }
+      return html;
+    }
+
+    function renderMarkdownToA4Html(mdText, modelUsed, customTitle) {
+      const today = new Date().toISOString().slice(0, 10);
+      let text = String(mdText || '');
+      let bannerSub = '清北精研录 · 江西2028物理类定制讲义';
+      let bannerTitle = customTitle || '清北定向错题方法全书（专题强化讲义）';
+      let bannerLead = '按“信号 → 步骤 → 原理 → 卷面 → 易错 → 检验”编排，结论附明大题地位，公式经 KaTeX 出版级排版。';
+
+      // Extract optional :::banner block if model emitted it
+      const bannerMatch = text.match(/^:::banner\s*\n([\s\S]*?)\n:::/m);
+      if (bannerMatch) {
+        const bLines = bannerMatch[1].split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        if (bLines[0]) bannerSub = bLines[0];
+        if (bLines[1]) bannerTitle = bLines[1];
+        if (bLines.length > 2) bannerLead = bLines.slice(2).join(' ');
+        text = text.replace(bannerMatch[0], '').trim();
+      } else {
+        const h1Match = text.match(/^#\s+(.+)$/m);
+        if (h1Match) {
+          bannerTitle = h1Match[1].trim();
+          text = text.replace(h1Match[0], '').trim();
         }
       }
-      if (inList) bodyHtml += '</ul>';
 
+      const bodyHtml = renderTextbookBodyBlocks(text);
       return `
-        <div class="text-slate-900">
-          <div class="border-b-2 border-slate-900 pb-3 mb-5 text-center">
-            <div class="text-[11px] tracking-widest uppercase text-slate-500 font-bold mb-1">TSINGHUA / PKU CUSTOM HANDOUT · 江西2028届物理类</div>
-            <h1 class="text-xl font-black text-slate-950">清北定向错题专题强化讲义（Gemini 实时定制）</h1>
-            <div class="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs text-slate-600">
-              <span>生成日期：${today}</span>
-              <span>推理模型：<strong>${escapeHtml(modelUsed)}</strong></span>
-              <span>姓名：____________</span>
-            </div>
+        <div class="tb-doc">
+          <div class="tb-banner">
+            <div class="tb-banner-sub">${escapeHtml(bannerSub)}</div>
+            <div class="tb-banner-title">${escapeHtml(bannerTitle)}</div>
+            <p class="tb-banner-lead">${formatTextbookInline(bannerLead)}</p>
           </div>
           <div>${bodyHtml}</div>
+          <div class="tb-footer-meta">
+            <span>清北精研录 · 江西2028届物理类专项讲义</span>
+            <span>模型：${escapeHtml(modelUsed || 'Gemini')} · 编排日期：${today}</span>
+          </div>
         </div>`;
     }
 
@@ -2269,6 +2760,7 @@
                 }
                 if (fullText) {
                   renderedEl.innerHTML = renderMarkdownToA4Html(fullText, modelId);
+                  typesetMathIn(renderedEl);
                 }
               } catch (e) {}
             }
@@ -2289,7 +2781,9 @@
         outEl.textContent = fullText;
         const a4Html = renderMarkdownToA4Html(fullText, modelId);
         renderedEl.innerHTML = a4Html;
-        document.getElementById('print-sheet-root').innerHTML = a4Html;
+        typesetMathIn(renderedEl);
+        const printRoot = document.getElementById('print-sheet-root');
+        printRoot.innerHTML = renderedEl.innerHTML;
         statusEl.textContent = `✅ 已通过 ${modelId} 流式生成并排版完成！`;
         showToast('A4 专题讲义已渲染完成');
 
@@ -2346,13 +2840,10 @@
       });
 
       document.getElementById('btn-download-generated-handout').addEventListener('click', () => {
+        const rawMd = document.getElementById('gemini-handout-output').textContent;
         const rendered = document.getElementById('gemini-handout-rendered').innerHTML;
         if (!rendered) return;
-        const standalone = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>清北定向错题专题强化讲义</title><script src="https://cdn.tailwindcss.com/3.4.17"><\/script><style>@page{size:A4;margin:14mm 15mm;}@media print{.no-print{display:none!important;}}</style>  <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#1C1917" />
-</head><body class="bg-slate-100 p-6 print:bg-white print:p-0"><div class="max-w-4xl mx-auto mb-4 flex justify-end no-print"><button onclick="window.print()" class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-bold shadow">打印 / 另存为 PDF</button></div><div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow print:shadow-none print:p-0">${rendered}</div></body></html>`;
-        triggerFileDownload(standalone, `清北专题强化讲义_${new Date().toISOString().slice(0, 10)}.html`, 'text/html;charset=utf-8');
-        showToast('独立 A4 专题讲义已下载！');
+        exportTextbookStandaloneHtml(rendered, '清北专题强化讲义');
       });
 
       document.getElementById('btn-copy-gemini-prompt').addEventListener('click', () => {
@@ -2440,6 +2931,360 @@
       });
     }
 
+    // ==================== DEDICATED AI HANDOUT CHAT STUDIO ENGINE ====================
+    const TEXTBOOK_SYSTEM_INSTRUCTION = `你是一位拥有清北培养经验的顶尖高中理科名师兼专业教研主编，正在为江西2028届物理类（高二上）冲清北学生编写出版级《方法全书》风格讲义。
+严格遵守以下排版与公式规范（前端将据此 1:1 渲染为《立体几何方法全书》同款精装 A4 PDF）：
+1. 所有数学/物理公式必须使用标准 LaTeX：行内公式用 $...$，独立公式用 $$...$$，严禁把公式放进代码块。
+2. 讲义顶部用 :::banner 块声明封面横幅（3行：第1行小标题、第2行主标题、第3行导语）：
+:::banner
+专题 · 讲义（方法）
+主标题名称
+一句话概括本讲核心方法、流程与目标。
+:::
+3. 使用以下专用色块语法组织内容（每块必须以独立一行的 ::: 结束）：
+- 口诀块（金棕色）：:::koujue 口诀 标题
+- 方法卡/结论块（深海军蓝，右侧可加 | 卷面可写 或 | 先证后用 或 | 仅草稿验算）：:::method 方法卡 标题 | 卷面可写
+  内部按「**信号** / **步骤** / **原理** / **卷面** / **易错** / **检验**」撰写。
+- 学情诊断/易错块（深砖红）：:::record 你的记录 · 和你的学情有什么关系
+- 例题块（琥珀金，右侧写核心切入标签）：:::example 例 1.1 2024 新课标Ⅰ卷 · 第17题 | 核心思路标签
+- 卷面标准写法块（森林绿，行首使用 [得分点] [必写] [可省] 徽章）：:::solution 卷面写法（得分点为估计）
+- 强基/竞赛拓展块（酒红）：:::strongbase 强基视角 · 竞赛降维工具
+- 变式训练块（皇家紫，自动生成虚线答题区）：:::variant 变式 1.1 2023 新课标Ⅰ卷 | 建议限时 8 分钟
+- 本讲小结块（墨绿）：:::summary 本讲小结 · 下次怎么用
+4. 使用标准 Markdown 表格（| 表头 |）呈现对比表或公式总表，并尽量给出清晰步骤编号 ❶ ❷ ❸。`;
+
+    let chatHistory = [];
+    let chatStreaming = false;
+
+    function getTextbookStyleBlock() {
+      const styleTags = Array.from(document.querySelectorAll('style')).map(s => s.textContent).join('\n');
+      return styleTags;
+    }
+
+    function exportTextbookStandaloneHtml(renderedHtml, fileTitle) {
+      const css = getTextbookStyleBlock();
+      const standalone = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>${escapeHtml(fileTitle)}</title><script src="https://cdn.tailwindcss.com/3.4.17"><\/script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" /><style>${css}\n@page{size:A4 portrait;margin:13mm 14mm;}@media print{.no-print{display:none!important;}}</style>  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#1C1917" />
+</head><body class="bg-stone-100 p-4 sm:p-8 print:bg-white print:p-0"><div class="max-w-4xl mx-auto mb-4 flex justify-end gap-2 no-print"><button onclick="window.print()" class="px-4 py-2 bg-[#1E436D] text-white rounded-lg text-sm font-bold shadow">打印 / 另存为高清 PDF</button></div><div class="max-w-4xl mx-auto bg-white p-6 sm:p-10 rounded-xl shadow print:shadow-none print:p-0">${renderedHtml}</div></body></html>`;
+      triggerFileDownload(standalone, `${fileTitle}_${new Date().toISOString().slice(0, 10)}.html`, 'text/html;charset=utf-8');
+      showToast('《方法全书》版式独立 A4 讲义已下载！');
+    }
+
+    function printTextbookHtml(renderedHtml) {
+      const printRoot = document.getElementById('print-sheet-root');
+      printRoot.innerHTML = renderedHtml;
+      typesetMathIn(printRoot);
+      setTimeout(() => window.print(), 180);
+    }
+
+    function getChatSelectedModel() {
+      const sel = document.getElementById('chat-model-select');
+      const customInp = document.getElementById('chat-custom-model-input');
+      if (sel && sel.value === 'custom') return (customInp?.value || '').trim() || 'gemini-4-carbon';
+      return (sel?.value || 'gemini-4-carbon').trim();
+    }
+
+    function renderAiStudioView() {
+      // Sync key, base URL, and model from localStorage
+      try {
+        const k = localStorage.getItem('THU_PKU_GEMINI_API_KEY') || '';
+        const b = localStorage.getItem('THU_PKU_GEMINI_BASE_URL') || '';
+        const m = localStorage.getItem('THU_PKU_GEMINI_MODEL') || 'gemini-4-carbon';
+        if (k) document.getElementById('chat-api-key-input').value = k;
+        if (b) document.getElementById('chat-base-url-input').value = b;
+        const sel = document.getElementById('chat-model-select');
+        const customInp = document.getElementById('chat-custom-model-input');
+        if (Array.from(sel.options).some(o => o.value === m)) {
+          sel.value = m;
+          customInp.classList.add('hidden');
+        } else {
+          sel.value = 'custom';
+          customInp.classList.remove('hidden');
+          customInp.value = m;
+        }
+      } catch (e) {}
+      renderChatMessages();
+    }
+
+    function renderChatMessages() {
+      const box = document.getElementById('chat-messages-box');
+      if (!box) return;
+      if (chatHistory.length === 0) {
+        box.innerHTML = `
+          <div class="py-10 max-w-2xl mx-auto text-center space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E436D]/10 text-[#1E436D] text-xs font-bold">
+              <span>已启用 KaTeX 出版级公式引擎 + 《方法全书》1:1 讲义模板</span>
+            </div>
+            <h3 class="font-editorial text-xl font-black text-stone-900">像用 Gemini 聊天框一样自由出指令，直接导出精装 PDF</h3>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              上方可随时切换 <strong>gemini-4-carbon</strong> / <strong>gemini-4-neon</strong> / <strong>gemini-4-hydrogen</strong>。勾选「《方法全书》1:1 极品讲义排版模式」后，模型输出的每一讲都会自动渲染成深蓝封面横幅、金棕口诀卡、海军蓝方法卡、砖红学情卡、森林绿卷面得分点与紫色带答题区变式，所有数学符号全部由 KaTeX 精准渲染，一键导出高清 A4 PDF。
+            </p>
+          </div>`;
+        return;
+      }
+
+      box.innerHTML = chatHistory.map((msg, idx) => {
+        if (msg.role === 'user') {
+          return `
+            <div class="flex justify-end">
+              <div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-[#1C1917] text-[#FAF8F5] px-4 py-3 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap shadow-sm">${escapeHtml(msg.text)}</div>
+            </div>`;
+        }
+        const renderedHtml = msg.isTextbook
+          ? renderMarkdownToA4Html(msg.text, msg.model)
+          : `<div class="tb-doc">${renderTextbookBodyBlocks(msg.text)}</div>`;
+        return `
+          <div class="space-y-2" data-msg-idx="${idx}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-[#1E436D] text-white text-[11px] font-bold">${escapeHtml(msg.model || 'Gemini')}</span>
+                <span class="text-[11px] text-stone-400">${msg.isTextbook ? '《方法全书》1:1 讲义版式' : '自由对话 · KaTeX 渲染'}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" data-print-msg="${idx}" class="msg-print-btn px-3 py-1 rounded-lg bg-[#1E436D] hover:bg-[#163456] text-white text-[11px] font-bold flex items-center gap-1">
+                  <i data-lucide="printer" class="w-3 h-3"></i>导出《方法全书》PDF
+                </button>
+                <button type="button" data-dl-msg="${idx}" class="msg-dl-btn px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-white text-[11px] font-semibold">
+                  下载 A4 HTML
+                </button>
+                <button type="button" data-copy-msg="${idx}" class="msg-copy-btn px-2.5 py-1 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-stone-600 text-[11px] font-semibold">
+                  复制原文
+                </button>
+              </div>
+            </div>
+            <div class="chat-msg-render p-5 sm:p-7 rounded-2xl border border-stone-200 bg-white shadow-sm overflow-x-auto">
+              ${renderedHtml}
+            </div>
+          </div>`;
+      }).join('');
+
+      // Run KaTeX across all rendered assistant messages
+      box.querySelectorAll('.chat-msg-render').forEach(el => typesetMathIn(el));
+
+      box.querySelectorAll('.msg-print-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.printMsg);
+          const msg = chatHistory[i];
+          if (!msg) return;
+          const wrap = box.querySelector(`[data-msg-idx="${i}"] .chat-msg-render`);
+          const htmlToPrint = msg.isTextbook
+            ? (wrap ? wrap.innerHTML : renderMarkdownToA4Html(msg.text, msg.model))
+            : renderMarkdownToA4Html(msg.text, msg.model);
+          printTextbookHtml(htmlToPrint);
+        });
+      });
+
+      box.querySelectorAll('.msg-dl-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.dlMsg);
+          const msg = chatHistory[i];
+          if (!msg) return;
+          const wrap = box.querySelector(`[data-msg-idx="${i}"] .chat-msg-render`);
+          exportTextbookStandaloneHtml(wrap ? wrap.innerHTML : renderMarkdownToA4Html(msg.text, msg.model), '清北方法全书定制讲义');
+        });
+      });
+
+      box.querySelectorAll('.msg-copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.copyMsg);
+          if (chatHistory[i]) copyTextSafe(chatHistory[i].text, '已复制 Markdown 原文');
+        });
+      });
+
+      lucide.createIcons();
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendAiStudioChat() {
+      if (chatStreaming) return;
+      const inputEl = document.getElementById('chat-prompt-input');
+      const userText = (inputEl?.value || '').trim();
+      if (!userText) {
+        showToast('请先输入你的指令或点击上方快捷指令');
+        return;
+      }
+
+      const apiKey = (document.getElementById('chat-api-key-input')?.value || '').replace(/[\s"'`]/g, '') || getCleanApiKey();
+      const baseUrl = ((document.getElementById('chat-base-url-input')?.value || '').trim() || getCleanBaseUrl()).replace(/\/+$/, '');
+      if (!apiKey) {
+        document.getElementById('chat-config-drawer').classList.remove('hidden');
+        document.getElementById('chat-config-status').textContent = '请先粘贴并保存你的 Gemini API Key。';
+        showToast('请先在上方 API 设置中填入 Gemini API Key');
+        return;
+      }
+
+      const modelId = getChatSelectedModel();
+      const isTextbook = document.getElementById('chat-textbook-mode')?.checked;
+
+      chatHistory.push({ role: 'user', text: userText });
+      const assistantIdx = chatHistory.length;
+      chatHistory.push({ role: 'model', text: '正在连接 ' + modelId + ' 深度思考与排版中...', model: modelId, isTextbook });
+      inputEl.value = '';
+      chatStreaming = true;
+      document.getElementById('chat-send-btn').disabled = true;
+      renderChatMessages();
+
+      // Build multi-turn contents payload (exclude placeholder)
+      const contents = chatHistory.slice(0, assistantIdx).map(m => ({
+        role: m.role === 'user' ? 'user' : 'model',
+        parts: [{ text: m.text }]
+      }));
+
+      const bodyObj = { contents };
+      if (isTextbook) {
+        bodyObj.systemInstruction = { parts: [{ text: TEXTBOOK_SYSTEM_INSTRUCTION }] };
+      }
+
+      try {
+        const streamUrl = `${baseUrl}/v1beta/models/${encodeURIComponent(modelId)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
+        const resp = await fetch(streamUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(bodyObj)
+        });
+
+        if (!resp.ok) {
+          const errText = await resp.text();
+          let detail = errText.slice(0, 180);
+          try { detail = JSON.parse(errText)?.error?.message || detail; } catch (e) {}
+          throw new Error(`HTTP ${resp.status} - ${detail}`);
+        }
+
+        let fullText = '';
+        let lastRenderTs = 0;
+        if (resp.body && resp.body.getReader) {
+          const reader = resp.body.getReader();
+          const decoder = new TextDecoder('utf-8');
+          let buffer = '';
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop() || '';
+            for (const line of lines) {
+              const trimmed = line.trim();
+              if (!trimmed.startsWith('data:')) continue;
+              const jsonStr = trimmed.slice(5).trim();
+              if (!jsonStr || jsonStr === '[DONE]') continue;
+              try {
+                const chunk = JSON.parse(jsonStr);
+                const parts = chunk?.candidates?.[0]?.content?.parts || [];
+                for (const p of parts) {
+                  if (p.text) fullText += p.text;
+                }
+                const now = Date.now();
+                if (fullText && now - lastRenderTs > 220) {
+                  chatHistory[assistantIdx].text = fullText;
+                  renderChatMessages();
+                  lastRenderTs = now;
+                }
+              } catch (e) {}
+            }
+          }
+        }
+        if (!fullText) throw new Error('模型未返回文本，请检查模型权限或网络');
+        chatHistory[assistantIdx].text = fullText;
+        renderChatMessages();
+        showToast('生成完成！点击该条右上角「导出《方法全书》PDF」即可存为高清 PDF');
+      } catch (err) {
+        chatHistory[assistantIdx].text = `调用 ${modelId} 失败：${err.message}\n\n排查提示：请点击上方「API 设置 → 检测连通」；若为 Load failed，请确认 VPN 已开全局模式且节点为美/日/新。`;
+        renderChatMessages();
+        showToast('调用失败，请查看对话框内报错详情');
+      } finally {
+        chatStreaming = false;
+        document.getElementById('chat-send-btn').disabled = false;
+      }
+    }
+
+    function setupAiStudioControls() {
+      const sel = document.getElementById('chat-model-select');
+      const customInp = document.getElementById('chat-custom-model-input');
+      sel.addEventListener('change', () => {
+        const isC = sel.value === 'custom';
+        customInp.classList.toggle('hidden', !isC);
+        if (!isC) {
+          try { localStorage.setItem('THU_PKU_GEMINI_MODEL', sel.value); } catch (e) {}
+        }
+      });
+      customInp.addEventListener('input', () => {
+        const v = customInp.value.trim();
+        if (v) { try { localStorage.setItem('THU_PKU_GEMINI_MODEL', v); } catch (e) {} }
+      });
+
+      document.getElementById('chat-toggle-config-btn').addEventListener('click', () => {
+        document.getElementById('chat-config-drawer').classList.toggle('hidden');
+      });
+
+      document.getElementById('chat-save-key-btn').addEventListener('click', () => {
+        const k = document.getElementById('chat-api-key-input').value.replace(/[\s"'`]/g, '');
+        const b = document.getElementById('chat-base-url-input').value.trim();
+        document.getElementById('chat-api-key-input').value = k;
+        document.getElementById('gemini-api-key-input').value = k;
+        document.getElementById('gemini-base-url-input').value = b;
+        try {
+          if (k) localStorage.setItem('THU_PKU_GEMINI_API_KEY', k);
+          else localStorage.removeItem('THU_PKU_GEMINI_API_KEY');
+          if (b) localStorage.setItem('THU_PKU_GEMINI_BASE_URL', b);
+          else localStorage.removeItem('THU_PKU_GEMINI_BASE_URL');
+        } catch (e) {}
+        document.getElementById('chat-config-status').textContent = k ? '已保存并同步至全局 API 设置。' : '已清除 Key。';
+        showToast('API 设置已保存');
+      });
+
+      document.getElementById('chat-test-conn-btn').addEventListener('click', async () => {
+        const st = document.getElementById('chat-config-status');
+        const k = document.getElementById('chat-api-key-input').value.replace(/[\s"'`]/g, '') || getCleanApiKey();
+        const b = (document.getElementById('chat-base-url-input').value.trim() || getCleanBaseUrl()).replace(/\/+$/, '');
+        if (!k) { st.textContent = '请先输入 API Key。'; return; }
+        st.textContent = '正在检测连通性...';
+        try {
+          const r = await fetch(`${b}/v1beta/models?key=${encodeURIComponent(k)}`);
+          if (!r.ok) {
+            const t = await r.text();
+            st.textContent = `密钥或权限被拒 (HTTP ${r.status})：${t.slice(0, 120)}`;
+            return;
+          }
+          const d = await r.json();
+          st.textContent = `✅ 连通成功！检测到 ${Array.isArray(d?.models) ? d.models.length : 0} 个可用模型。`;
+          showToast('连通性检测通过');
+        } catch (e) {
+          st.textContent = `❌ 网络层被拦截 (${e.message})，请切 VPN 全局模式 + 美/日/新节点。`;
+        }
+      });
+
+      document.getElementById('chat-clear-btn').addEventListener('click', () => {
+        chatHistory = [];
+        renderChatMessages();
+        showToast('已清空当前对话');
+      });
+
+      document.getElementById('chat-send-btn').addEventListener('click', sendAiStudioChat);
+      document.getElementById('chat-prompt-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          sendAiStudioChat();
+        }
+      });
+
+      document.querySelectorAll('.chat-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const kind = btn.dataset.chip;
+          const inp = document.getElementById('chat-prompt-input');
+          if (kind === 'inject-mistakes') {
+            inp.value = buildGeminiHandoutPrompt();
+          } else if (kind === 'full-book') {
+            inp.value = '请严格按《方法全书》体例，为我编写一讲【圆锥曲线·非对称韦达与定点定值】完整方法讲义：包含封面横幅、口诀卡、方法卡（信号/步骤/原理/卷面/易错/检验）、你的学情记录卡、2道近5年新课标Ⅰ卷真题例题与[得分点][必写]卷面写法、强基视角（极点极线/齐次化）、2道限时变式训练（带答题区）以及本讲小结。';
+          } else if (kind === 'gaokao-drill') {
+            inp.value = '请针对我高二上物理【带电粒子在电磁场中的运动】薄弱项，按《方法全书》体例编一份强化训练讲义：梳理近10年高考高频模型对比表、配速法与速度空间核心方法卡、2道高考真题精讲（标出[得分点][必写]）和3道名校压轴变式题（附建议限时与答题区）。';
+          } else if (kind === 'strongbase') {
+            inp.value = '请按《方法全书》体例，编写一讲【从高考数列递推到清北强基压轴】桥接讲义：讲透特征根法、不动点法、对数切线放缩与2024新课标Ⅰ卷第19题新定义思维，标注每条结论的[卷面可写][先证后用][仅草稿验算][强基·超纲]地位，并配2道强基变式训练。';
+          }
+          inp.focus();
+        });
+      });
+    }
+
     // ==================== INITIALIZATION ====================
     function initApp() {
       loadState();
@@ -2449,6 +3294,7 @@
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => switchView(btn.dataset.nav));
       });
+      document.getElementById('top-btn-ai').addEventListener('click', () => switchView('ai-studio'));
       document.getElementById('top-btn-publish').addEventListener('click', () => switchView('publish'));
       document.getElementById('cover-btn-publish').addEventListener('click', () => switchView('publish'));
       document.getElementById('cover-btn-gap').addEventListener('click', () => switchView('gap'));
@@ -2512,6 +3358,7 @@
       });
 
       setupPublishView();
+      setupAiStudioControls();
       setupPaperControls();
       setupDesktopAndBackup();
 
